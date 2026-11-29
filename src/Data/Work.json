@@ -2,29 +2,42 @@
   {
     "id": 1,
     "year": "Aug, 2023 - Present",
-    "companyname": "AV DEVS Solutions",
+    "companyname": "AV DEVS Solutions, Vadodara",
     "position": "Software Engineer | Full Time",
-    "desc": "-  TypeScript · Next.js · Tailwind CSS · React.js · HTML5 · css3 · JavaScript"
+    "points": [
+      "Building a React.js / Next.js web app with TypeScript and Tailwind CSS for a Swiss government postal services client.",
+      "Built real-time features with WebSockets and Server-Sent Events (SSE) for live updates.",
+      "Wrote Next.js Server Functions to handle data between the UI and back-end services.",
+      "Built PDF features to drag and select addresses and email addresses within documents.",
+      "Wrote Playwright end-to-end tests for key user flows to catch regressions before release.",
+      "Review teammates' pull requests to keep code quality and best practices consistent.",
+      "Use Claude, Cursor and GitHub Copilot daily to speed up coding, refactoring and testing."
+    ],
+    "stack": ["TypeScript", "Next.js", "React.js", "Tailwind CSS", "WebSockets", "Playwright"]
   },
   {
     "id": 2,
-    "year": "Dec, 2022 - July, 2023",
-    "companyname": "Webbrains Technologies",
+    "year": "Dec, 2022 - Jul, 2023",
+    "companyname": "Webbrains Technologies, Vadodara",
     "position": "MERN Stack Developer | Full Time",
-    "desc": "- Wrote front-end and back-end code, integrated with 3+ frameworks and REST APIs, handled file uploads, authentication process and CRUD operations."
+    "points": [
+      "Wrote front-end (React.js) and back-end code, integrated with 3+ frameworks and REST APIs.",
+      "Handled file uploads, the authentication process and CRUD operations.",
+      "Worked on Next.js and Tailwind CSS in an Agile team to create apps and print-friendly pages.",
+      "Mentored 10+ interns in HTML, CSS, JavaScript and React.js."
+    ],
+    "stack": ["React.js", "Next.js", "Node", "REST APIs", "Tailwind CSS"]
   },
   {
     "id": 3,
     "year": "Jun, 2020 - Jan, 2022",
-    "companyname": "Dots & Coms",
+    "companyname": "Dots & Coms, Vadodara",
     "position": "Web Developer | Full Time",
-    "desc": "- HTML, CSS, Bootstrap, Javascript, jQuery, Sass, Photoshop, Wordpress \n - Increase performance & speed of the website \n - SEO and Rankings"
-  },
-  {
-    "id": 4,
-    "year": "Jan, 2020 - May, 2020",
-    "companyname": "Enovative Media",
-    "position": "Web Developer | Part Time",
-    "desc": "- HTML, CSS, Bootstrap, Javascript, jQuery \n - Wordpress (Elementor, Visual Composer, WP Bakery) \n - Customize themes"
+    "points": [
+      "Translated designs and wireframes into 60+ responsive, cross-browser, mobile-first websites.",
+      "Improved loading speed with meta tags, CSS sprites, WebP images and WebM videos.",
+      "Worked with the SEO team on performance using Google PageSpeed Insights, GTmetrix and Google Analytics."
+    ],
+    "stack": ["HTML", "CSS", "Bootstrap", "JavaScript", "jQuery"]
   }
 ]

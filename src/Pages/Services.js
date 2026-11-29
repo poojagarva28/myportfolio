@@ -1,32 +1,28 @@
 import React from "react";
-import "./Services.css";
 import services from "../Data/Services.json";
+import { ServiceIcon } from "../common/Icons";
+import Reveal from "../common/Reveal";
 
-const Services = () => {
-  return (
-    <div id="services" data-aos="fade-in">
-      <div className="container">
-        <div className="row">
-          <div className="col-sm-11 offset-sm-1">
-            <h2 className="text-center">What I do</h2>
-            <br/>
+const Services = () => (
+  <section id="services" className="flex items-center px-4 py-[90px] md:min-h-screen md:px-[6vw] md:py-[110px]">
+    <div className="mx-auto w-full max-w-[1040px]">
+      <h2 className="heading text-center">What I do</h2>
+      <Reveal className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {services.map((item) => (
+          <div
+            key={item.id}
+            className="group rounded-[20px] border-[5px] border-double border-white bg-black px-[18px] pb-[30px] pt-8 text-center text-white outline outline-1 outline-black transition duration-300 hover:scale-[1.03] hover:border-black hover:bg-white hover:text-black"
+          >
+            <ServiceIcon name={item.icon} />
+            <h4 className="text-base font-semibold">{item.servicename}</h4>
+            <p className="mt-2.5 text-[12.5px] text-[#bdbdbd] transition-colors duration-300 group-hover:text-muted">
+              {item.desc}
+            </p>
           </div>
-          <div className="col-sm-11 offset-sm-1">
-            <div className="row">
-              {services.map((item, i) => (
-                <div className="col-sm-4" key={i} >
-                  <div className="servicebox" data-aos="fade-zoom-in">
-                    <img src={item.imgg} alt="serviceimg" className="img-fluid" />
-                    <h4>{item.servicename}</h4>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+        ))}
+      </Reveal>
     </div>
-  );
-};
+  </section>
+);
 
 export default Services;

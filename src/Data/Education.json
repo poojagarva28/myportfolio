@@ -1,30 +1,75 @@
-[
+{
+  "education": [
     {
-        "id":1,
-        "coursename":"Graphic Design",
-        "courseyear":"2020",
-        "institute":"Kalapurnam Institute",
-        "grade":"A+ Grade"
+      "id": 1,
+      "coursename": "Graphic Design",
+      "courseyear": "2020",
+      "institute": "Kalapurnam Institute, Ahmedabad",
+      "grade": "Grade: A+",
+      "link": "https://docs.google.com/document/d/1GK_aXS9blM2PrBikoTsCWo2ExNTBmcq0BXzB_c5IYxQ/edit?usp=sharing"
     },
     {
-        "id":2,
-        "coursename":"B.Tech in Computer Science and Engineering",
-        "courseyear":"2019",
-        "institute":"Nirma University",
-        "grade":"68% Percentage"
+      "id": 2,
+      "coursename": "B.Tech in Computer Science & Engineering",
+      "courseyear": "2019",
+      "institute": "Nirma University, Ahmedabad",
+      "grade": "CGPA: 7.01 / 10"
     },
     {
-        "id":3,
-        "coursename":"Diploma in Computer Engineering",
-        "courseyear":"2016",
-        "institute":"Tolani Foundation Gandhidham Polytechnic",
-        "grade":"84% Percentage"
-    },
-    {
-        "id":4,
-        "coursename":"SSC",
-        "courseyear":"2013",
-        "institute":"St. Xavier's High School",
-        "grade":"82.83% Percentage"
+      "id": 3,
+      "coursename": "Diploma in Computer Science & Engineering",
+      "courseyear": "2016",
+      "institute": "Tolani Foundation Gandhidham Polytechnic, Adipur",
+      "grade": "CGPA: 9.05 / 10"
     }
-]
+  ],
+  "internship": [
+    {
+      "id": 1,
+      "year": "Jan, 2019 - May, 2019",
+      "company": "Infibeam Avenues Limited, Gandhinagar",
+      "project": "Project: E-Commerce & Retailing System",
+      "points": [
+        "Designed and tested a WordPress e-commerce book store with Elementor and WooCommerce.",
+        "Implemented order management, coupons, a currency switcher and Stripe payments.",
+        "Converted a PSD into a responsive Bootstrap e-commerce site with HTML, CSS, JavaScript, jQuery and Sass."
+      ]
+    }
+  ],
+  "skills": [
+    { "group": "Core", "items": ["React.js", "Next.js", "JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3"] },
+    { "group": "Real-time & APIs", "items": ["WebSockets", "Server-Sent Events", "Next.js Server Functions", "REST APIs"] },
+    { "group": "Styling", "items": ["Tailwind CSS", "Bootstrap", "Responsive & mobile-first"] },
+    { "group": "State & Forms", "items": ["Redux", "React Hook Form", "Formik"] },
+    { "group": "Testing & Quality", "items": ["Playwright", "Pull request reviews"] },
+    { "group": "PDF Handling", "items": ["Drag & select addresses and emails"] },
+    { "group": "AI Tools", "items": ["Claude", "Cursor", "GitHub Copilot"] },
+    { "group": "Tools", "items": ["Git", "GitBucket", "Jira", "Webpack", "NPM"] }
+  ],
+  "awards": [
+    {
+      "id": 1,
+      "date": "Oct, 2017",
+      "title": "2nd of 150 · Rapid Web Development, Technodyssey '17",
+      "desc": "IEEE Student Branch, Nirma University. Designed a web page in HTML and CSS and finished the task first."
+    },
+    {
+      "id": 2,
+      "date": "Mar, 2014",
+      "title": "1st of 300 · General Knowledge Quiz, GTU Techfest",
+      "desc": "Intercollege quiz by Gujarat Technological University, in a team of three."
+    },
+    {
+      "id": 3,
+      "date": "Jul, 2022",
+      "title": "Instagram · 100,000 effect impressions",
+      "desc": "Awarded for reaching 100k overall impressions on my effects."
+    },
+    {
+      "id": 4,
+      "date": "May, 2012",
+      "title": "Basketball · 2nd runner-up, state-level championship",
+      "desc": "Kheda, Gujarat."
+    }
+  ]
+}

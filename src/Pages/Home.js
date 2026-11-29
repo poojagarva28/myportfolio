@@ -1,106 +1,72 @@
 import React from "react";
-import "./Home.css";
 import profileimg from "../assets/img/profileimg.png";
 import Pdf from "../assets/pdf/poojagarva.pdf";
-import { Link } from "react-router-dom";
-import Linkedinicon from "../assets/img/socialicons/linkedin.png";
-import Instagramicon from "../assets/img/socialicons/instagram.png";
-import Githubicon from "../assets/img/socialicons/github.png";
-import MailIcon from "../assets/img/socialicons/email.png";
+import { Icon } from "../common/Icons";
 
-const Home = () => {
-  return (
-    <div id="home">
-      <div className="container">
-        <div className="row">
-          <div className="col-sm-5">
-            <div className="imgsec">
-              <img
-                src={profileimg}
-                data-aos="flip-right"
-                alt="Pooja Garva"
-                className="img-fluid"
-              />
-              <div className="socialmedia">
-                <a
-                  href="https://www.linkedin.com/in/poojagarva/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <img
-                    src={Linkedinicon}
-                    alt="linkedin"
-                    data-aos="fade-right"
-                    data-aos-delay="1000"
-                  />
-                </a>
-                <a
-                  href="https://github.com/poojagarva28"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <img
-                    src={Githubicon}
-                    alt="github"
-                    data-aos="fade-right"
-                    data-aos-delay="1000"
-                  />
-                </a>
-                <a
-                  href="https://www.instagram.com/placesiwandered/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <img
-                    src={Instagramicon}
-                    alt="instagram"
-                    data-aos="fade-right"
-                    data-aos-delay="1000"
-                  />
-                </a>
-                <a
-                  href="mailto:poojagarva123@gmail.com"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <img
-                    src={MailIcon}
-                    alt="email"
-                    data-aos="fade-right"
-                    data-aos-delay="1000"
-                  />
-                </a>
-              </div>
-              <div className="bgblack" data-aos="fade-right"></div>
-            </div>
-          </div>
-          <div className="col-sm-5 offset-sm-2">
-            <div className="rightcontent" data-aos="fade-right">
-              <h1>Pooja Garva</h1>
-              <h2>Software Engineer</h2>
-              <br />
-              <div className="row">
-                <div className="col-sm-4 col-6">
-                  <a href={Pdf} target="_blank" rel="noreferrer">
-                    <button type="button" className="btn btn-primary">
-                      Resume
-                    </button>
-                  </a>
-                </div>
-                <div className="col-sm-5 col-6">
-                  <Link to="/contact">
-                    <button type="button" className="btn btn-primary">
-                      Hire Me
-                    </button>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
+const socials = [
+  { href: "https://www.linkedin.com/in/poojagarva/", label: "LinkedIn", icon: "linkedin" },
+  { href: "https://github.com/poojagarva28", label: "GitHub", icon: "github" },
+  { href: "https://www.instagram.com/placesiwandered/", label: "Instagram", icon: "instagram" },
+  { href: "mailto:poojagarva123@gmail.com", label: "Email", icon: "mail" },
+];
+
+const Home = () => (
+  <section
+    id="home"
+    className="flex items-center overflow-hidden px-4 pb-[70px] pt-[90px] md:min-h-screen md:px-[6vw] md:py-[60px]"
+  >
+    <div className="mx-auto grid w-full max-w-[1040px] items-center gap-2.5 md:grid-cols-[1.05fr_1fr] md:gap-10">
+      {/* photo on the black block */}
+      <div className="relative pb-5 pt-[30px] md:pb-[70px] md:pt-10">
+        <div className="absolute -left-4 bottom-10 top-[-30px] z-0 w-[55%] bg-black md:-bottom-[100vh] md:-left-[100vw] md:-top-[100vh] md:right-[calc(38%+6vw+20px)] md:w-auto" />
+        <div className="relative z-[1] ml-[10%] w-[78%] animate-zoom overflow-hidden rounded-[5px] md:ml-[16%] md:w-[min(360px,80%)]">
+          <img
+            src={profileimg}
+            alt="Pooja Garva"
+            width="720"
+            height="720"
+            className="aspect-square h-auto w-full object-cover grayscale"
+          />
+        </div>
+        <div className="relative z-[1] ml-[10%] mt-[18px] flex gap-[22px] md:ml-[calc(16%+min(360px,80%)-150px)]">
+          {socials.map(({ href, label, icon }) => (
+            <a
+              key={label}
+              href={href}
+              target={href.startsWith("http") ? "_blank" : undefined}
+              rel="noreferrer"
+              aria-label={label}
+              className="text-black transition hover:-translate-y-[3px]"
+            >
+              <Icon name={icon} />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {/* name, role and buttons */}
+      <div className="relative mt-5 animate-rise pl-[30px] md:mt-0">
+        <span className="absolute left-0 top-0 h-[120px] w-[3px] animate-grow bg-black" />
+        <h1 className="text-[clamp(38px,5vw,56px)] font-black leading-[1.1] text-ink">
+          Pooja Garva
+        </h1>
+        <h2 className="mt-1.5 text-[clamp(22px,2.4vw,30px)] font-semibold">
+          Software Engineer
+        </h2>
+        <p className="mt-3 max-w-[380px] text-sm text-muted">
+          I build interfaces that update in real time and still feel calm to use.
+        </p>
+        <div className="mt-[30px] flex flex-wrap gap-2.5">
+          <a className="btn" href={Pdf} target="_blank" rel="noreferrer">
+            Resume
+          </a>
+          <a className="btn" href="#contact">
+            Hire me
+          </a>
         </div>
       </div>
     </div>
-  );
-};
+  </section>
+);
 
 export default Home;

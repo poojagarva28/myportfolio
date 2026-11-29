@@ -1,40 +1,39 @@
 import React from "react";
-import "./Work.css";
 import work from "../Data/Work.json";
+import Reveal from "../common/Reveal";
 
-const Work = () => {
-  return (
-    <>
-      <div id="work">
-        <div className="container">
-          <div className="row">
-            <div className="col-sm-11 offset-sm-1">
-              <h2 data-aos="fade-down">Work</h2>
-              <br />
-              {work.map((item, i) => (
-                <div className="workblock" key={i}>
-                  <div className="row">
-                    <div className="col-sm-5">
-                      <h5 data-aos="fade-right">{item.year}</h5>
-                    </div>
-                    <div className="col-sm-7">
-                      <div className="educationright" data-aos="fade-left">
-                        <h5>{item.companyname}</h5>
-                        <h6 className="position">
-                          <i>{item.position}</i>
-                        </h6>
-                        <h6>{item.desc}</h6>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
+const Work = () => (
+  <section id="work" className="px-4 py-[90px] md:min-h-screen md:px-[6vw] md:py-[110px]">
+    <div className="mx-auto max-w-[1040px]">
+      <h2 className="heading">Work</h2>
+      <Reveal>
+        {work.map((item) => (
+          <div
+            key={item.id}
+            className="grid gap-1.5 border-b border-black py-[26px] last:border-b-0 md:grid-cols-[240px_1fr] md:gap-6"
+          >
+            <div className="text-base font-medium">{item.year}</div>
+            <div>
+              <h5 className="text-lg font-medium leading-snug">{item.companyname}</h5>
+              <h6 className="mb-2 mt-0.5 text-sm font-medium italic">{item.position}</h6>
+              <ul className="dash-list text-[13.5px]">
+                {item.points.map((p) => (
+                  <li key={p} className="mb-1">
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <div className="dot-list mt-2.5 text-[12.5px] font-semibold">
+                {item.stack.map((s) => (
+                  <span key={s}>{s}</span>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-    </>
-  );
-};
+        ))}
+      </Reveal>
+    </div>
+  </section>
+);
 
 export default Work;

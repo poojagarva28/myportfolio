@@ -1,17 +1,26 @@
 [
   {
     "id": 1,
-    "servicename": "Graphic Design",
-    "imgg": "https://raw.githubusercontent.com/poojagarva28/myportfolio/master/src/Data/Serviceimg/graphic-design.png"
+    "icon": "web",
+    "servicename": "Web Development",
+    "desc": "React.js, Next.js and TypeScript apps, built mobile-first with Tailwind."
   },
   {
     "id": 2,
-    "servicename": "Interface / Web Design",
-    "imgg": "https://raw.githubusercontent.com/poojagarva28/myportfolio/master/src/Data/Serviceimg/web-design.png"
+    "icon": "live",
+    "servicename": "Real-time Apps",
+    "desc": "Live updates with WebSockets, SSE and Next.js Server Functions."
   },
   {
     "id": 3,
-    "servicename": "Web Development",
-    "imgg": "https://raw.githubusercontent.com/poojagarva28/myportfolio/master/src/Data/Serviceimg/web-development.png"
+    "icon": "test",
+    "servicename": "Testing & Quality",
+    "desc": "Playwright end-to-end tests and careful pull request reviews."
+  },
+  {
+    "id": 4,
+    "icon": "design",
+    "servicename": "Interface / Graphic Design",
+    "desc": "Pixel-careful UI, backed by formal training in graphic design."
   }
 ]

@@ -1,27 +1,71 @@
 [
   {
     "id": 1,
-    "projectlink": "https://www.youtube.com/embed/xidxWceG-wA",
-    "codelink": "https://github.com/poojagarva28/portfolio"
+    "title": "Dashboard · React.js",
+    "desc": "Local storage, Chart JS, ApexCharts, product and user management, filters and browser APIs.",
+    "image": "dashboard",
+    "live": "https://poojagarva28.github.io/React-Final/",
+    "codelink": "https://github.com/poojagarva28/React-Final"
   },
   {
     "id": 2,
-    "projectlink": "https://www.youtube.com/embed/aWEYQRIfMJ4",
-    "codelink": "https://github.com/poojagarva28/todo-javascript"
+    "title": "Emoji World · React.js",
+    "desc": "Type or pick an emoji and find out what it means.",
+    "youtube": "bLatG_x6gsk",
+    "live": "https://emoji-world-by-pooja.netlify.app/",
+    "codelink": "https://github.com/poojagarva28/emoji-world"
   },
   {
     "id": 3,
-    "projectlink": "https://www.youtube.com/embed/Li1-9zinwEk",
-    "codelink": "https://github.com/poojagarva28/Video-Player-JS"
+    "title": "Video App · React.js",
+    "desc": "A video browsing app with search, playback and a familiar feed layout.",
+    "live": "https://poojagarva28.github.io/youtube-app/",
+    "codelink": "https://github.com/poojagarva28",
+    "codelabel": "GitHub profile"
   },
   {
     "id": 4,
-    "projectlink": "https://www.youtube.com/embed/shhjrGmmcLM",
-    "codelink": "https://github.com/poojagarva28/notes"
+    "title": "Black & White Portfolio · HTML, CSS, JS",
+    "desc": "The original version of this very layout, built from scratch.",
+    "youtube": "xidxWceG-wA",
+    "codelink": "https://github.com/poojagarva28/portfolio"
   },
   {
     "id": 5,
-    "projectlink": "https://www.youtube.com/embed/bLatG_x6gsk?si=Gf4iAmBpBQG-tfIg",
-    "codelink": "https://github.com/poojagarva28/emoji-world"
+    "title": "Todo List · DOM Manipulation",
+    "desc": "A todo list in plain JavaScript, working with the DOM directly.",
+    "youtube": "aWEYQRIfMJ4",
+    "codelink": "https://github.com/poojagarva28/todo-javascript"
+  },
+  {
+    "id": 6,
+    "title": "Video Player · JavaScript",
+    "desc": "A custom video player with its own controls.",
+    "youtube": "Li1-9zinwEk",
+    "codelink": "https://github.com/poojagarva28/Video-Player-JS"
+  },
+  {
+    "id": 7,
+    "title": "Sticky Notes · JavaScript",
+    "desc": "A quick notes app for jotting things down.",
+    "youtube": "shhjrGmmcLM",
+    "live": "https://notes-app-by-pooja.glitch.me",
+    "codelink": "https://github.com/poojagarva28/notes"
+  },
+  {
+    "id": 8,
+    "title": "Shoplane · Shopping Cart",
+    "desc": "A storefront with a working cart: local storage, array methods, events and forms.",
+    "image": "shoplane",
+    "live": "https://shoplane-by-pooja.glitch.me/",
+    "codelink": "https://github.com/poojagarva28/shoplane"
+  },
+  {
+    "id": 9,
+    "title": "Dashboard · JavaScript",
+    "desc": "The dashboard idea again, without a framework.",
+    "image": "jsdashboard",
+    "live": "https://poojagarva28.github.io/project/",
+    "codelink": "https://github.com/poojagarva28/project"
   }
 ]
