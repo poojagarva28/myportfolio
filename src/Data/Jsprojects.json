@@ -1,7 +1,25 @@
 [
   {
+    "id": 11,
+    "category": "nextjs",
+    "title": "Coachly",
+    "desc": "A gym coaching app: coaches build workout plans, clients log their sets and check-ins, and the gym tracks memberships and renewals. Built with Next.js 16, React 19 and MongoDB, and installable as an app.",
+    "image": "coachly",
+    "live": "https://coachlyforgym.vercel.app/login"
+  },
+  {
+    "id": 10,
+    "category": "react",
+    "title": "Portfolio",
+    "desc": "This site: React and Tailwind CSS, with every section driven by data, rebuilt on my original black-and-white design.",
+    "image": "portfolio",
+    "live": "https://poojagarva28.github.io/myportfolio/",
+    "codelink": "https://github.com/poojagarva28/myportfolio"
+  },
+  {
     "id": 1,
-    "title": "Dashboard · React.js",
+    "category": "react",
+    "title": "Dashboard",
     "desc": "Local storage, Chart JS, ApexCharts, product and user management, filters and browser APIs.",
     "image": "dashboard",
     "live": "https://poojagarva28.github.io/React-Final/",
@@ -9,7 +27,8 @@
   },
   {
     "id": 2,
-    "title": "Emoji World · React.js",
+    "category": "react",
+    "title": "Emoji World",
     "desc": "Type or pick an emoji and find out what it means.",
     "youtube": "bLatG_x6gsk",
     "live": "https://emoji-world-by-pooja.netlify.app/",
@@ -17,7 +36,8 @@
   },
   {
     "id": 3,
-    "title": "Video App · React.js",
+    "category": "react",
+    "title": "Video App",
     "desc": "A video browsing app with search, playback and a familiar feed layout.",
     "live": "https://poojagarva28.github.io/youtube-app/",
     "codelink": "https://github.com/poojagarva28",
@@ -25,13 +45,15 @@
   },
   {
     "id": 4,
-    "title": "Black & White Portfolio · HTML, CSS, JS",
+    "category": "javascript",
+    "title": "Black & White Portfolio",
     "desc": "The original version of this very layout, built from scratch.",
     "youtube": "xidxWceG-wA",
     "codelink": "https://github.com/poojagarva28/portfolio"
   },
   {
     "id": 5,
+    "category": "javascript",
     "title": "Todo List · DOM Manipulation",
     "desc": "A todo list in plain JavaScript, working with the DOM directly.",
     "youtube": "aWEYQRIfMJ4",
@@ -39,14 +61,16 @@
   },
   {
     "id": 6,
-    "title": "Video Player · JavaScript",
+    "category": "javascript",
+    "title": "Video Player",
     "desc": "A custom video player with its own controls.",
     "youtube": "Li1-9zinwEk",
     "codelink": "https://github.com/poojagarva28/Video-Player-JS"
   },
   {
     "id": 7,
-    "title": "Sticky Notes · JavaScript",
+    "category": "javascript",
+    "title": "Sticky Notes",
     "desc": "A quick notes app for jotting things down.",
     "youtube": "shhjrGmmcLM",
     "live": "https://notes-app-by-pooja.glitch.me",
@@ -54,6 +78,7 @@
   },
   {
     "id": 8,
+    "category": "javascript",
     "title": "Shoplane · Shopping Cart",
     "desc": "A storefront with a working cart: local storage, array methods, events and forms.",
     "image": "shoplane",
@@ -62,7 +87,8 @@
   },
   {
     "id": 9,
-    "title": "Dashboard · JavaScript",
+    "category": "javascript",
+    "title": "Dashboard",
     "desc": "The dashboard idea again, without a framework.",
     "image": "jsdashboard",
     "live": "https://poojagarva28.github.io/project/",

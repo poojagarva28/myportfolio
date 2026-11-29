@@ -15,9 +15,20 @@ module.exports = {
         nav: "96px",
       },
       keyframes: {
-        zoom: { from: { opacity: "0", transform: "scale(.85)" } },
         rise: { from: { opacity: "0", transform: "translateY(20px)" } },
-        grow: { from: { height: "0" } },
+        /* the original site's landing animations (AOS fade-right, flip-right, zoom-in) */
+        "fade-right": { from: { opacity: "0", transform: "translate3d(-100px,0,0)" } },
+        "flip-right": {
+          from: { transform: "perspective(2500px) rotateY(100deg)" },
+          to: { transform: "perspective(2500px) rotateY(0)" },
+        },
+        "zoom-in": { from: { opacity: "0", transform: "scale(.6)" } },
+        "fade-in": { from: { opacity: "0" } },
+        /* the vertical line beside the name */
+        "line-down": {
+          from: { top: "-12px", height: "0" },
+          to: { top: "0", height: "120px" },
+        },
         wobble: {
           "0%": { transform: "rotate(0)" },
           "50%": { transform: "rotate(180deg)" },
@@ -29,10 +40,13 @@ module.exports = {
         },
       },
       animation: {
-        zoom: "zoom .9s cubic-bezier(.2,.9,.3,1) both",
-        rise: "rise .9s .2s cubic-bezier(.2,.9,.3,1) both",
         "rise-fast": "rise .45s ease both",
-        grow: "grow 1.6s ease both",
+        "fade-right": "fade-right 2s ease both",
+        "fade-right-late": "fade-right 2s ease 1s both",
+        "flip-right": "flip-right 2s ease both",
+        "zoom-in": "zoom-in 2s ease both",
+        "fade-in": "fade-in 2s ease both",
+        "line-down": "line-down 2s linear both",
         wobble: "wobble 3s ease infinite",
         scrollshot: "scrollshot 8s linear forwards",
       },

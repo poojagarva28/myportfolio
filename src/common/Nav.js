@@ -40,7 +40,7 @@ const Nav = () => {
       >
         <ul className="flex flex-col gap-[30px]">
           {SECTIONS.map(({ id, label, icon }) => (
-            <li key={id}>
+            <li key={id} className="animate-zoom-in">
               <a
                 href={`#${id}`}
                 aria-label={label}
@@ -63,7 +63,7 @@ const Nav = () => {
 
       {/* mobile: top bar + full-screen menu */}
       <div className="fixed inset-x-0 top-0 z-30 flex h-[60px] items-center justify-between bg-black px-4 md:hidden">
-        <a href="#home" className="text-[22px] font-black text-white no-underline">
+        <a href="#home" className="animate-fade-in text-[22px] font-black text-white no-underline">
           Pooja Garva
         </a>
         <button
