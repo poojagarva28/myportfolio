@@ -127,6 +127,11 @@
   .section {
     @apply scroll-mt-[60px] px-4 py-10 md:scroll-mt-0 md:px-[6vw] md:py-20 lg:py-24;
   }
+  /* desktop/laptop: each section fills at least one screen, content centred
+     vertically; a section with more content than fits (Work) grows taller */
+  .section {
+    @apply lg:flex lg:min-h-screen lg:flex-col lg:justify-center;
+  }
   /* every section title: same size, weight and spacing everywhere */
   .heading {
     @apply mb-6 text-[28px] font-semibold leading-tight text-ink md:mb-8 md:text-[32px];

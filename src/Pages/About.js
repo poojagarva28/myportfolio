@@ -22,12 +22,17 @@ const About = () => (
     className="section"
   >
     <div className="mx-auto w-full max-w-[1040px]">
-      <h2 className="heading">About Me</h2>
-      <Reveal>
-        {/* stacked on phones and tablets, two columns from desktop width */}
+      {/* dashed frame (heading inside) with the two spinning squares from tablet up; plain on phones */}
+      <Reveal className="relative md:border-2 md:border-dashed md:border-black md:bg-white md:p-10 lg:p-14">
+        <span className="absolute -left-[25px] -top-[25px] hidden h-[50px] w-[50px] animate-wobble bg-black md:block" />
+        <span className="absolute -bottom-[12.5px] -right-[12.5px] hidden h-[25px] w-[25px] animate-wobble bg-black md:block" />
+
+        {/* stacked on phones and tablets, two columns from desktop width;
+            the heading sits in the left column so the black card starts level with it */}
         <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:gap-8">
           {/* at work */}
           <div className="flex flex-col">
+            <h2 className="heading">About Me</h2>
             <p className="mb-3">
               I'm a Software Engineer building with <strong>React</strong>,{" "}
               <strong>Next.js</strong>, <strong>TypeScript</strong> and{" "}

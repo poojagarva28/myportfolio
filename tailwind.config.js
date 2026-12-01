@@ -29,6 +29,12 @@ module.exports = {
           from: { top: "-12px", height: "0" },
           to: { top: "0", height: "120px" },
         },
+        /* the About frame's spinning corner squares (tablet and desktop) */
+        wobble: {
+          "0%": { transform: "rotate(0)" },
+          "50%": { transform: "rotate(180deg)" },
+          "100%": { transform: "rotate(360deg)" },
+        },
         scrollshot: {
           "0%, 10%": { transform: "translateY(0)" },
           "100%": { transform: "translateY(calc(-100% + 307px))" },
@@ -42,6 +48,7 @@ module.exports = {
         "zoom-in": "zoom-in 2s ease both",
         "fade-in": "fade-in 2s ease both",
         "line-down": "line-down 2s linear both",
+        wobble: "wobble 3s ease infinite",
         scrollshot: "scrollshot 8s linear forwards",
       },
     },
