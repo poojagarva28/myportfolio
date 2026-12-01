@@ -93,5 +93,31 @@
     "image": "jsdashboard",
     "live": "https://poojagarva28.github.io/project/",
     "codelink": "https://github.com/poojagarva28/project"
+  },
+  {
+    "id": 12,
+    "category": "client",
+    "title": "DJ Zaame",
+    "desc": "Freelance website for a DJ.",
+    "image": "djzaame",
+    "live": "https://www.djzaame.com",
+    "livelabel": "Visit website →"
+  },
+  {
+    "id": 13,
+    "category": "client",
+    "title": "Luxury Doors",
+    "desc": "Freelance website for a luxury steel door company.",
+    "image": "luxurysteeldoors",
+    "live": "https://luxury-doors.glitch.me/",
+    "livelabel": "Visit website →"
+  },
+  {
+    "id": 14,
+    "category": "design",
+    "title": "Design Projects",
+    "desc": "Work from my graphic design course at Kalapurnam Institute, graded A+.",
+    "live": "https://docs.google.com/document/d/1GK_aXS9blM2PrBikoTsCWo2ExNTBmcq0BXzB_c5IYxQ/edit?usp=sharing",
+    "livelabel": "View projects →"
   }
 ]

@@ -8,8 +8,18 @@ import dashboard from "../assets/img/project3.png";
 import portfolio from "../assets/img/portfolio-v2.jpg";
 
 import coachly from "../assets/img/coachly.jpg";
+import djzaame from "../Data/Portfolioimg/djzaame.png";
+import luxurysteeldoors from "../Data/Portfolioimg/luxurysteeldoors.png";
 
-const images = { shoplane, jsdashboard, dashboard, portfolio, coachly };
+const images = {
+  shoplane,
+  jsdashboard,
+  dashboard,
+  portfolio,
+  coachly,
+  djzaame,
+  luxurysteeldoors,
+};
 
 /* YouTube thumbnail that swaps in the real player only when clicked */
 const Video = ({ id, title }) => {
@@ -79,7 +89,7 @@ const Media = ({ project }) => {
         {project.title.split(" · ")[0]}
       </b>
       <span className="mt-2 border border-white px-3.5 py-1.5 text-xs font-semibold uppercase transition group-hover:bg-white group-hover:text-black">
-        Live demo
+        {project.livelabel || "Live demo"}
       </span>
     </a>
   );
@@ -89,6 +99,8 @@ const CATEGORIES = [
   { id: "nextjs", label: "Next.js" },
   { id: "react", label: "React.js" },
   { id: "javascript", label: "JavaScript" },
+  { id: "client", label: "Client Work" },
+  { id: "design", label: "Design" },
 ];
 
 const Jsprojects = () => {
@@ -189,7 +201,7 @@ const Jsprojects = () => {
                     <Icon name="github" className="h-4 w-4" />
                   </>
                 ) : (
-                  "Open live app →"
+                  project.livelabel || "Open live app →"
                 )}
               </a>
             </Reveal>

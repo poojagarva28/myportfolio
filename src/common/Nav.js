@@ -4,11 +4,10 @@ import { Icon } from "./Icons";
 export const SECTIONS = [
   { id: "home", label: "Home", icon: "home" },
   { id: "about", label: "About", icon: "user" },
-  { id: "services", label: "What I do", icon: "code" },
   { id: "work", label: "Work", icon: "work" },
-  { id: "education", label: "Education", icon: "edu" },
   { id: "projects", label: "Projects", icon: "projects" },
-  { id: "portfolio", label: "Portfolio", icon: "portfolio" },
+  { id: "services", label: "What I do", icon: "code" },
+  { id: "education", label: "Education", icon: "edu" },
   { id: "contact", label: "Contact", icon: "mail" },
 ];
 
@@ -16,19 +15,30 @@ const Nav = () => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
 
-  // highlight the section in the middle of the screen
+  // highlight the last section whose top has passed the middle of the screen.
+  // Sections are looked up on every check, so reordering or re-rendering them
+  // never leaves the nav pointing at stale elements.
   useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" }
-    );
-    SECTIONS.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
+    const update = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      if (atBottom) return setActive(SECTIONS[SECTIONS.length - 1].id);
+      const line = window.innerHeight / 2;
+      let current = SECTIONS[0].id;
+      SECTIONS.forEach(({ id }) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      });
+      setActive(current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   return (

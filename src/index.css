@@ -14,6 +14,104 @@
   ::selection {
     @apply bg-black text-white;
   }
+  /* custom black arrow everywhere; the hand on anything clickable */
+  html,
+  body {
+    cursor: url("./assets/cursor.svg") 4 3, default;
+  }
+  a,
+  button,
+  [role="tab"],
+  label[for],
+  summary,
+  a *,
+  button * {
+    cursor: pointer;
+  }
+  input:not([type="submit"]):not([type="button"]),
+  textarea {
+    cursor: text;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  /* when the animated cursor is running, hide the system one
+     (text fields and video embeds keep their own) */
+  .has-smooth-cursor,
+  .has-smooth-cursor *:not(input):not(textarea):not(select):not(iframe) {
+    cursor: none !important;
+  }
+}
+
+/* animated cursor (SmoothCursor component); the tip sits at the mouse point */
+.smooth-cursor {
+  /* black with a white edge on light areas, flipped on dark ones */
+  --cursor-fill: #000;
+  --cursor-line: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.25s;
+}
+.smooth-cursor.is-visible {
+  opacity: 1;
+}
+.smooth-cursor.is-dark {
+  --cursor-fill: #fff;
+  --cursor-line: #000;
+}
+.smooth-cursor path {
+  transition: fill 0.2s, stroke 0.2s;
+}
+.smooth-cursor.is-hidden {
+  opacity: 0;
+}
+.smooth-cursor__spin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+.smooth-cursor svg {
+  display: block;
+  position: absolute;
+  transition: opacity 0.16s, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.smooth-cursor__arrow {
+  left: -4.5px;
+  top: -3.5px;
+  transform-origin: 4.5px 3.5px;
+}
+.smooth-cursor__hand {
+  left: -13.5px;
+  top: -2px;
+  transform-origin: 13.5px 2px;
+  opacity: 0;
+  transform: scale(0.72) rotate(-12deg);
+}
+.smooth-cursor.is-hand .smooth-cursor__arrow {
+  opacity: 0;
+  transform: scale(0.72) rotate(12deg);
+}
+.smooth-cursor.is-hand .smooth-cursor__hand {
+  opacity: 1;
+  transform: scale(1);
+}
+.smooth-cursor.is-down .smooth-cursor__arrow,
+.smooth-cursor.is-hand.is-down .smooth-cursor__hand {
+  transform: scale(0.85);
+}
+.smooth-cursor.is-hand.is-down .smooth-cursor__arrow {
+  transform: scale(0.72) rotate(12deg);
+}
+@media (pointer: coarse) {
+  .smooth-cursor {
+    display: none;
+  }
 }
 
 @layer components {
