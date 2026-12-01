@@ -59,55 +59,73 @@ const SmoothCursor = () => {
 
     const target = { x: -100, y: -100 };
     const pos = { x: -100, y: -100 };
+    const vel = { x: 0, y: 0 }; // smoothed speed of the drawn cursor, px/frame
     let angle = 0;
-    let lastMove = 0;
     let seen = false;
     let frame = 0;
     let count = 0;
+    let last = performance.now();
 
-    const tick = () => {
-      // every few frames, check what's under the tip; this also catches
-      // content scrolling or animating beneath a still mouse
-      if (seen && count++ % 4 === 0) {
-        root.current.classList.toggle("is-dark", isDarkAt(target.x, target.y));
-      }
+    // what's under the drawn tip decides colour and arrow/hand, so they change
+    // exactly when the cursor you see crosses an edge, not when the mouse does
+    const probe = () => {
+      const c = root.current.classList;
+      const el = document.elementFromPoint(pos.x, pos.y);
+      c.toggle("is-hand", !!el?.closest?.(CLICKABLE));
+      c.toggle("is-dark", isDarkAt(pos.x, pos.y));
+    };
 
-      const dx = target.x - pos.x;
-      const dy = target.y - pos.y;
-      pos.x += dx * FOLLOW;
-      pos.y += dy * FOLLOW;
+    const tick = (now) => {
+      // frame-rate independent easing, so uneven frames don't stutter
+      const dt = Math.min(64, now - last) / 16.67;
+      last = now;
+      const follow = 1 - Math.pow(1 - FOLLOW, dt);
+      const turn = 1 - Math.pow(1 - TURN, dt);
 
-      // turn toward the direction of travel while moving, back to rest when idle
-      const moving = Math.hypot(dx, dy) > 2 && performance.now() - lastMove < 120;
-      const heading = (Math.atan2(dx, -dy) * 180) / Math.PI - ARROW_TILT;
-      const want = moving ? heading : 0;
-      angle += shortest(angle, want) * TURN;
+      const px = pos.x;
+      const py = pos.y;
+      pos.x += (target.x - pos.x) * follow;
+      pos.y += (target.y - pos.y) * follow;
+
+      // smooth the velocity so tiny wobbles don't swing the arrow around
+      vel.x += ((pos.x - px) / dt - vel.x) * 0.25;
+      vel.y += ((pos.y - py) / dt - vel.y) * 0.25;
+      const speed = Math.hypot(vel.x, vel.y);
+
+      // lean toward the direction of travel in proportion to speed:
+      // full turn when moving fast, easing back to rest as it slows
+      const heading = (Math.atan2(vel.x, -vel.y) * 180) / Math.PI - ARROW_TILT;
+      const lean = Math.min(1, Math.max(0, (speed - 0.5) / 6));
+      const want = shortest(0, heading) * lean;
+      angle += shortest(angle, want) * turn;
 
       root.current.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
       arrow.current.style.transform = `rotate(${angle}deg)`;
+
+      // every other frame; also catches content scrolling under a still mouse
+      if (seen && count++ % 2 === 0) probe();
       frame = requestAnimationFrame(tick);
     };
 
-    const setState = (el) => {
-      const c = root.current.classList;
-      c.toggle("is-hand", !!el?.closest?.(CLICKABLE));
-      c.toggle("is-hidden", !!el?.closest?.(TEXT));
-    };
+    // text fields and videos show the system cursor right under the real
+    // mouse, so hiding ours follows the mouse, not the drawn tip
+    const setHidden = (el) =>
+      root.current.classList.toggle("is-hidden", !!el?.closest?.(TEXT));
 
     const onMove = (e) => {
       target.x = e.clientX;
       target.y = e.clientY;
-      lastMove = performance.now();
       if (!seen) {
         // first move: appear right under the mouse, no glide in from the corner
         seen = true;
         pos.x = target.x;
         pos.y = target.y;
+        probe();
       }
       root.current.classList.add("is-visible");
-      setState(e.target);
+      setHidden(e.target);
     };
-    const onOver = (e) => setState(e.target);
+    const onOver = (e) => setHidden(e.target);
     const onLeave = (e) => {
       if (!e.relatedTarget) root.current.classList.remove("is-visible");
     };

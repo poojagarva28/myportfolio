@@ -65,7 +65,7 @@
   --cursor-line: #000;
 }
 .smooth-cursor path {
-  transition: fill 0.2s, stroke 0.2s;
+  transition: fill 0.12s, stroke 0.12s;
 }
 .smooth-cursor.is-hidden {
   opacity: 0;
@@ -121,8 +121,9 @@
       text-[13px] font-semibold uppercase leading-none tracking-wide text-black no-underline
       transition-colors duration-200 hover:bg-black hover:text-white;
   }
+  /* every section title: same size, weight and spacing everywhere */
   .heading {
-    @apply mb-9 text-[30px] font-semibold text-ink;
+    @apply mb-8 text-[28px] font-semibold leading-tight text-ink md:text-[32px];
   }
   .dash-list li::before {
     content: "- ";

@@ -19,20 +19,15 @@ const label = "text-[11px] font-semibold uppercase tracking-[2px]";
 const About = () => (
   <section
     id="about"
-    className="flex items-center px-4 py-[90px] md:min-h-screen md:px-[6vw] md:py-[110px]"
+    className="px-4 scroll-mt-[60px] py-16 md:scroll-mt-0 md:px-[6vw] md:py-20 lg:py-24"
   >
     <div className="mx-auto w-full max-w-[1040px]">
-      <Reveal className="relative border-2 border-dashed border-black bg-white p-4 md:p-8">
-        {/* the two spinning squares from the original */}
-        <span className="absolute -left-[25px] -top-[25px] h-[50px] w-[50px] animate-wobble bg-black" />
-        <span className="absolute -bottom-[12.5px] -right-[12.5px] h-[25px] w-[25px] animate-wobble bg-black" />
-
-        <div className="grid gap-5 md:grid-cols-[1.5fr_1fr] md:gap-6">
+      <h2 className="heading">About Me</h2>
+      <Reveal>
+        {/* stacked on phones and tablets, two columns from desktop width */}
+        <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:gap-8">
           {/* at work */}
-          <div className="flex flex-col my-auto">
-            <h2 className="mb-4 mt-2 text-[28px] font-semibold leading-tight">
-              About Me
-            </h2>
+          <div className="flex flex-col">
             <p className="mb-3">
               I'm a Software Engineer building with <strong>React</strong>,{" "}
               <strong>Next.js</strong>, <strong>TypeScript</strong> and{" "}

@@ -127,7 +127,7 @@ const service = {
 export const ServiceIcon = ({ name }) => (
   <svg
     viewBox="0 0 64 64"
-    className="mx-auto mb-6 mt-1.5 block h-16 w-16"
+    className="mx-auto mb-4 mt-1 block h-12 w-12 sm:mb-6 sm:mt-1.5 sm:h-16 sm:w-16"
     fill="none"
     stroke="currentColor"
     strokeWidth="2"

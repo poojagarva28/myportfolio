@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Icon } from "./Icons";
+import socials from "./socials";
 
 export const SECTIONS = [
   { id: "home", label: "Home", icon: "home" },
@@ -89,21 +90,39 @@ const Nav = () => {
       </div>
       <div
         id="mob-menu"
-        className={`fixed inset-x-0 bottom-0 top-[60px] z-[29] flex flex-col items-center justify-center gap-[18px] bg-black transition-opacity duration-300 md:hidden ${
+        className={`fixed inset-x-0 bottom-0 top-[60px] z-[29] flex flex-col bg-black transition-opacity duration-300 md:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
-        {SECTIONS.map(({ id, label }) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            onClick={() => setOpen(false)}
-            tabIndex={open ? 0 : -1}
-            className="text-xl font-semibold text-white no-underline"
-          >
-            {label}
-          </a>
-        ))}
+        <nav aria-label="Menu" className="flex flex-1 flex-col items-center justify-center gap-[18px]">
+          {SECTIONS.map(({ id, label }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={() => setOpen(false)}
+              tabIndex={open ? 0 : -1}
+              className="text-xl font-semibold text-white no-underline"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        {/* social links sit at the bottom of the menu on phones */}
+        <div className="mx-6 flex justify-center gap-8 border-t border-white/20 pb-8 pt-6">
+          {socials.map(({ href, label, icon }) => (
+            <a
+              key={label}
+              href={href}
+              target={href.startsWith("http") ? "_blank" : undefined}
+              rel="noreferrer"
+              aria-label={label}
+              tabIndex={open ? 0 : -1}
+              className="text-white"
+            >
+              <Icon name={icon} className="h-6 w-6" />
+            </a>
+          ))}
+        </div>
       </div>
     </>
   );

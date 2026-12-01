@@ -25,8 +25,9 @@ const Education = () => {
   };
 
   return (
-    <section id="education" className="px-4 py-[90px] md:min-h-screen md:px-[6vw] md:py-[110px]">
+    <section id="education" className="px-4 scroll-mt-[60px] py-16 md:scroll-mt-0 md:px-[6vw] md:py-20 lg:py-24">
       <div className="mx-auto max-w-[1040px]">
+        <h2 className="heading">Education</h2>
         <div role="tablist" aria-label="Education and more" className="mb-[26px] flex flex-wrap gap-2.5">
           {TABS.map(({ id, label }, i) => (
             <button
@@ -39,7 +40,7 @@ const Education = () => {
               tabIndex={tab === id ? 0 : -1}
               onClick={() => setTab(id)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={`flex-1 border border-black px-[18px] py-[9px] text-[15px] font-semibold leading-none transition md:flex-none md:px-9 ${
+              className={`border border-black px-4 py-[9px] text-[14px] font-semibold leading-none transition md:px-6 md:text-[15px] lg:px-9 ${
                 tab === id ? "bg-black text-white" : "bg-white text-black hover:bg-[#f0f0f0]"
               }`}
             >
