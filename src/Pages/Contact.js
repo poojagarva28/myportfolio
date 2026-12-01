@@ -9,7 +9,7 @@ const links = [
   { href: "mailto:poojagarva123@gmail.com", label: "poojagarva123@gmail.com", icon: "mail" },
   { href: "https://www.linkedin.com/in/poojagarva/", label: "LinkedIn", icon: "linkedin" },
   { href: "https://github.com/poojagarva28", label: "GitHub", icon: "github" },
-  { href: "https://www.instagram.com/placesiwandered/", label: "Instagram", icon: "instagram" },
+  { href: "https://www.instagram.com/glitchyouneed/", label: "Instagram", icon: "instagram" },
 ];
 
 const Contact = () => {

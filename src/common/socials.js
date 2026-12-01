@@ -7,7 +7,7 @@ const socials = [
   },
   { href: "https://github.com/poojagarva28", label: "GitHub", icon: "github" },
   {
-    href: "https://www.instagram.com/placesiwandered/",
+    href: "https://www.instagram.com/glitchyouneed/",
     label: "Instagram",
     icon: "instagram",
   },
