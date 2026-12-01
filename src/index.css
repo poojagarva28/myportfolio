@@ -121,9 +121,15 @@
       text-[13px] font-semibold uppercase leading-none tracking-wide text-black no-underline
       transition-colors duration-200 hover:bg-black hover:text-white;
   }
+  /* every section below Home: the one place its spacing is set.
+     Side padding stays on the section (not the body) so black sections
+     like Contact still run edge to edge. */
+  .section {
+    @apply scroll-mt-[60px] px-4 py-10 md:scroll-mt-0 md:px-[6vw] md:py-20 lg:py-24;
+  }
   /* every section title: same size, weight and spacing everywhere */
   .heading {
-    @apply mb-8 text-[28px] font-semibold leading-tight text-ink md:text-[32px];
+    @apply mb-6 text-[28px] font-semibold leading-tight text-ink md:mb-8 md:text-[32px];
   }
   .dash-list li::before {
     content: "- ";

@@ -30,7 +30,7 @@ const SocialLinks = ({ className }) => (
 const Home = () => (
   <section
     id="home"
-    className="flex items-center overflow-hidden px-4 pb-12 pt-[100px] md:min-h-screen md:px-[6vw] md:py-[60px]"
+    className="flex items-center overflow-hidden px-4 pb-10 pt-[100px] md:min-h-screen md:px-[6vw] md:py-[60px]"
   >
     <div className="mx-auto grid w-full max-w-[1040px] items-center gap-6 md:max-w-[520px] md:gap-2.5 lg:max-w-[1040px] lg:grid-cols-[1.05fr_1fr] lg:gap-10">
       {/* photo (on the black block from tablet up) */}

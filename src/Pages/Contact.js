@@ -33,7 +33,7 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="bg-black px-4 scroll-mt-[60px] py-16 text-white md:scroll-mt-0 md:px-[6vw] md:py-20 lg:py-24"
+      className="section bg-black text-white"
     >
       <div className="mx-auto w-full max-w-[1040px]">
         <h2 className="heading text-white">Contact</h2>

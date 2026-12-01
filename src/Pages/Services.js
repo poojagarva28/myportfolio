@@ -4,7 +4,7 @@ import { ServiceIcon } from "../common/Icons";
 import Reveal from "../common/Reveal";
 
 const Services = () => (
-  <section id="services" className="px-4 scroll-mt-[60px] py-16 md:scroll-mt-0 md:px-[6vw] md:py-20 lg:py-24">
+  <section id="services" className="section">
     <div className="mx-auto w-full max-w-[1040px]">
       <h2 className="heading">What I do</h2>
       {/* two smaller cards per row on phones instead of four tall ones */}

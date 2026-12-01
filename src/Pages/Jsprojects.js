@@ -120,7 +120,7 @@ const Jsprojects = () => {
   return (
     <section
       id="projects"
-      className="px-4 scroll-mt-[60px] py-16 md:scroll-mt-0 md:px-[6vw] md:py-20 lg:py-24"
+      className="section"
     >
       <div className="mx-auto max-w-[1040px]">
         <h2 className="heading">Projects</h2>

@@ -9,7 +9,7 @@ const TABS = [
 ];
 
 const row =
-  "grid gap-1.5 border-b border-black py-[18px] last:border-b-0 md:grid-cols-[1fr_1.3fr] md:gap-6";
+  "grid gap-1.5 border-b border-black py-[18px] first:pt-0 last:border-b-0 last:pb-0 md:grid-cols-[1fr_1.3fr] md:gap-6";
 
 const Education = () => {
   const [tab, setTab] = useState("education");
@@ -25,7 +25,7 @@ const Education = () => {
   };
 
   return (
-    <section id="education" className="px-4 scroll-mt-[60px] py-16 md:scroll-mt-0 md:px-[6vw] md:py-20 lg:py-24">
+    <section id="education" className="section">
       <div className="mx-auto max-w-[1040px]">
         <h2 className="heading">Education</h2>
         <div role="tablist" aria-label="Education and more" className="mb-[26px] flex flex-wrap gap-2.5">
@@ -91,7 +91,7 @@ const Education = () => {
 
           {tab === "skills" &&
             data.skills.map((s) => (
-              <div key={s.group} className="grid gap-1.5 border-b border-black py-3.5 last:border-b-0 md:grid-cols-[1fr_1.3fr] md:gap-6">
+              <div key={s.group} className="grid gap-1.5 border-b border-black py-3.5 first:pt-0 last:border-b-0 last:pb-0 md:grid-cols-[1fr_1.3fr] md:gap-6">
                 <h5 className="text-base font-medium">{s.group}</h5>
                 <div className="flex flex-wrap gap-1.5">
                   {s.items.map((it) => (

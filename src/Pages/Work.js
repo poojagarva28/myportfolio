@@ -3,14 +3,14 @@ import work from "../Data/Work.json";
 import Reveal from "../common/Reveal";
 
 const Work = () => (
-  <section id="work" className="px-4 scroll-mt-[60px] py-16 md:scroll-mt-0 md:px-[6vw] md:py-20 lg:py-24">
+  <section id="work" className="section">
     <div className="mx-auto max-w-[1040px]">
       <h2 className="heading">Work</h2>
       <Reveal>
         {work.map((item) => (
           <div
             key={item.id}
-            className="grid gap-1.5 border-b border-black py-[26px] last:border-b-0 md:grid-cols-[240px_1fr] md:gap-6"
+            className="grid gap-1.5 border-b border-black py-[26px] first:pt-0 last:border-b-0 last:pb-0 md:grid-cols-[240px_1fr] md:gap-6"
           >
             <div className="text-base font-medium">{item.year}</div>
             <div>
