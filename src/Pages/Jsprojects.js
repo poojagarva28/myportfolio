@@ -1,7 +1,7 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import ProjectData from "../Data/Jsprojects.json";
 import { Icon } from "../common/Icons";
-import Reveal from "../common/Reveal";
 import shoplane from "../assets/img/project1.png";
 import jsdashboard from "../assets/img/project2.png";
 import dashboard from "../assets/img/project3.png";
@@ -11,6 +11,9 @@ import coachly from "../assets/img/coachly.jpg";
 import djzaame from "../Data/Portfolioimg/djzaame.png";
 import luxurysteeldoors from "../Data/Portfolioimg/luxurysteeldoors.png";
 
+import djzaamePreview from "../assets/img/folders/djzaame.jpg";
+import luxurysteeldoorsPreview from "../assets/img/folders/luxurysteeldoors.jpg";
+
 const images = {
   shoplane,
   jsdashboard,
@@ -19,6 +22,14 @@ const images = {
   coachly,
   djzaame,
   luxurysteeldoors,
+};
+
+/* the folders are always on screen, so they use small copies of the two
+   very large client screenshots (17 MB each) instead of the originals */
+const previews = {
+  ...images,
+  djzaame: djzaamePreview,
+  luxurysteeldoors: luxurysteeldoorsPreview,
 };
 
 /* YouTube thumbnail that swaps in the real player only when clicked */
@@ -95,119 +106,243 @@ const Media = ({ project }) => {
   );
 };
 
+/* each folder: its label, a one-line description and two icons for the tab
+   (a string is drawn as text, anything else is an Icon name) */
 const CATEGORIES = [
-  { id: "nextjs", label: "Next.js" },
-  { id: "react", label: "React.js" },
-  { id: "javascript", label: "JavaScript" },
-  { id: "client", label: "Client Work" },
-  { id: "design", label: "Design" },
+  {
+    id: "nextjs",
+    label: "Next.js",
+    desc: "Full-stack apps with logins, databases and live updates.",
+    icons: [{ text: "N" }, { icon: "database" }],
+  },
+  {
+    id: "react",
+    label: "React.js",
+    desc: "Interfaces and dashboards built with React.",
+    icons: [{ icon: "react" }, { icon: "chart" }],
+  },
+  {
+    id: "javascript",
+    label: "JavaScript",
+    desc: "Smaller builds and experiments in plain JavaScript.",
+    icons: [{ text: "JS" }, { icon: "brackets" }],
+  },
+  {
+    id: "client",
+    label: "Client Work",
+    desc: "Freelance websites for real businesses.",
+    icons: [{ icon: "briefcase" }, { icon: "globe" }],
+  },
+  {
+    id: "design",
+    label: "Design",
+    desc: "Graphic design coursework, graded A+.",
+    icons: [{ icon: "pen" }, { icon: "swatch" }],
+  },
 ];
 
-const Jsprojects = () => {
-  const [tab, setTab] = useState(CATEGORIES[0].id);
-  const refs = useRef({});
-  const shown = ProjectData.filter((p) => p.category === tab);
+/* the card for one project, as it appears in the popup */
+const ProjectCard = ({ project }) => (
+  <article>
+    <h4 className="mb-2.5 text-base font-semibold">{project.title}</h4>
+    <div className="relative aspect-video overflow-hidden border-[3px] border-black bg-black">
+      <Media project={project} />
+    </div>
+    <p className="mb-3 mt-2.5 text-[13.5px] text-muted">
+      {project.desc}
+      {project.live && project.codelink && (project.youtube || project.image) && (
+        <>
+          {" "}
+          <a href={project.live} target="_blank" rel="noreferrer" className="underline">
+            Live demo
+          </a>
+        </>
+      )}
+    </p>
+    {/* private repos have no codelink, so the button opens the live app */}
+    <a
+      className="btn w-full"
+      href={project.codelink || project.live}
+      target="_blank"
+      rel="noreferrer"
+    >
+      {project.codelink ? (
+        <>
+          {project.codelabel || "GitHub code"}
+          <Icon name="github" className="h-4 w-4" />
+        </>
+      ) : (
+        project.livelabel || "Open live app →"
+      )}
+    </a>
+  </article>
+);
 
-  // left / right arrow keys move between tabs
-  const onKeyDown = (e, i) => {
-    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-    if (!d) return;
-    const next = CATEGORIES[(i + d + CATEGORIES.length) % CATEGORIES.length].id;
-    setTab(next);
-    refs.current[next]?.focus();
-  };
+/* A folder with the category's screenshots peeking out the top.
+   The front page shows the first screenshot, the middle one the second;
+   the back page (and any missing screenshot) is the striped placeholder. */
+const Folder = ({ category, count, open, onOpen }) => {
+  const shots = ProjectData.filter(
+    (p) => p.category === category.id && p.image
+  ).map((p) => previews[p.image]);
+  const pages = [null, shots[1], shots[0]];
 
   return (
-    <section
-      id="projects"
-      className="section"
+    <button
+      type="button"
+      className="folder"
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      onClick={onOpen}
     >
-      <div className="mx-auto max-w-[1040px]">
-        <h2 className="heading">Projects</h2>
-
-        <div
-          role="tablist"
-          aria-label="Project type"
-          className="mb-[30px] flex flex-wrap gap-2.5"
-        >
-          {CATEGORIES.map(({ id, label }, i) => (
-            <button
-              key={id}
-              ref={(el) => (refs.current[id] = el)}
-              role="tab"
-              id={`pt-${id}`}
-              aria-selected={tab === id}
-              aria-controls="projects-panel"
-              tabIndex={tab === id ? 0 : -1}
-              onClick={() => setTab(id)}
-              onKeyDown={(e) => onKeyDown(e, i)}
-              className={`border border-black px-4 py-[9px] text-[14px] font-semibold leading-none transition md:px-6 md:text-[15px] lg:px-9 ${
-                tab === id
-                  ? "bg-black text-white"
-                  : "bg-white text-black hover:bg-[#f0f0f0]"
-              }`}
-            >
-              {label}
-              <span className="ml-1.5 font-normal opacity-60">
-                {ProjectData.filter((p) => p.category === id).length}
-              </span>
-            </button>
+      <span className="folder__pages" aria-hidden="true">
+        {pages.map((src, i) => (
+          <span key={i} className={`folder__page folder__page--${i}`}>
+            {src && <img src={src} alt="" loading="lazy" />}
+          </span>
+        ))}
+      </span>
+      <span className="folder__pocket">
+        <span className="folder__tab" aria-hidden="true">
+          {category.icons.map((item, i) => (
+            <span key={i} className="folder__icon">
+              {item.text || <Icon name={item.icon} className="folder__svg" />}
+            </span>
           ))}
-        </div>
+        </span>
+        <span className="folder__front">
+          <span className="folder__title">{category.label}</span>
+          <span className="folder__count">
+            {count} project{count === 1 ? "" : "s"}
+          </span>
+        </span>
+      </span>
+    </button>
+  );
+};
 
-        <div
-          role="tabpanel"
-          id="projects-panel"
-          aria-labelledby={`pt-${tab}`}
-          key={tab}
-          className="grid animate-rise-fast gap-x-[30px] gap-y-[34px] md:grid-cols-2"
-        >
-          {shown.map((project) => (
-            <Reveal key={project.id}>
-              <h3 className="mb-2.5 text-base font-semibold">
-                {project.title}
-              </h3>
-              <div className="relative aspect-video overflow-hidden border-[3px] border-black bg-black">
-                <Media project={project} />
-              </div>
-              <p className="mb-3 mt-2.5 text-[13.5px] text-muted">
-                {project.desc}
-                {project.live &&
-                  project.codelink &&
-                  (project.youtube || project.image) && (
-                    <>
-                      {" "}
-                      <a
-                        href={project.live}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="underline"
-                      >
-                        Live demo
-                      </a>
-                    </>
-                  )}
-              </p>
-              {/* private repos have no codelink, so the button opens the live app */}
-              <a
-                className="btn w-full"
-                href={project.codelink || project.live}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {project.codelink ? (
-                  <>
-                    {project.codelabel || "GitHub code"}
-                    <Icon name="github" className="h-4 w-4" />
-                  </>
-                ) : (
-                  project.livelabel || "Open live app →"
-                )}
-              </a>
-            </Reveal>
+const FOCUSABLE = 'a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
+
+/* The open folder's projects in a popup. It is a plain fixed overlay rather
+   than <dialog>, because a dialog draws above everything, including the
+   animated cursor, which would leave visitors with no pointer inside it. */
+const ProjectsPopup = ({ category, onClose }) => {
+  const panelRef = useRef(null);
+  const closeRef = useRef(null);
+  const projects = ProjectData.filter((p) => p.category === category.id);
+
+  // stop the page behind from scrolling, focus Close, and hand focus back
+  // to the folder that opened the popup when it closes
+  useEffect(() => {
+    const opener = document.activeElement;
+    const html = document.documentElement;
+    const overflow = html.style.overflow;
+    html.style.overflow = "hidden";
+    closeRef.current?.focus();
+    return () => {
+      html.style.overflow = overflow;
+      opener?.focus?.();
+    };
+  }, []);
+
+  // Esc closes; Tab stays inside the popup
+  const onKeyDown = (e) => {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      onClose();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const items = [...panelRef.current.querySelectorAll(FOCUSABLE)];
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
+  return createPortal(
+    <div
+      className="projects-popup"
+      onKeyDown={onKeyDown}
+      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+    >
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="projects-popup-title"
+        className="projects-popup__panel"
+      >
+        <div className="projects-popup__head">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[2px] text-white/70">
+              {projects.length} project{projects.length === 1 ? "" : "s"}
+            </p>
+            <h3
+              id="projects-popup-title"
+              className="text-[26px] font-black leading-tight md:text-[30px]"
+            >
+              {category.label}
+            </h3>
+            <p className="mt-1 text-[13.5px] text-[#bdbdbd]">{category.desc}</p>
+          </div>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="grid h-10 w-10 shrink-0 place-items-center border-2 border-white text-white transition hover:bg-white hover:text-black"
+          >
+            <Icon name="close" className="h-5 w-5" />
+          </button>
+        </div>
+        <div className="grid gap-x-10 gap-y-12 p-5 md:grid-cols-2 md:p-8">
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
       </div>
+    </div>,
+    document.body
+  );
+};
+
+const Jsprojects = () => {
+  const [openId, setOpenId] = useState(null);
+  const current = CATEGORIES.find((c) => c.id === openId);
+
+  return (
+    <section id="projects" className="section">
+      {/* w-full: the folders size themselves from this width, so it must not
+          shrink to fit them inside the flex section */}
+      <div className="mx-auto w-full max-w-[1040px]">
+        <h2 className="heading">Projects</h2>
+
+        <div role="group" aria-label="Project type" className="folders">
+          {CATEGORIES.map((category) => (
+            <Folder
+              key={category.id}
+              category={category}
+              count={ProjectData.filter((p) => p.category === category.id).length}
+              open={openId === category.id}
+              onOpen={() => setOpenId(category.id)}
+            />
+          ))}
+        </div>
+      </div>
+
+      {current && (
+        <ProjectsPopup
+          key={current.id}
+          category={current}
+          onClose={() => setOpenId(null)}
+        />
+      )}
     </section>
   );
 };

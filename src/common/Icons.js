@@ -86,6 +86,56 @@ const paths = {
       <circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none" />
     </g>
   ),
+  /* small icons on the project folders */
+  database: (
+    <g {...line}>
+      <ellipse cx="12" cy="6" rx="8" ry="3" />
+      <path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+    </g>
+  ),
+  react: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.4">
+      <ellipse cx="12" cy="12" rx="10" ry="4" />
+      <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+      <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+      <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+    </g>
+  ),
+  chart: (
+    <g {...line}>
+      <rect x="3" y="4" width="18" height="14" rx="1" />
+      <path d="M7 14l3-3 3 2 4-5" />
+    </g>
+  ),
+  brackets: (
+    <g {...line} strokeWidth="1.8">
+      <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" />
+    </g>
+  ),
+  briefcase: (
+    <g {...line}>
+      <rect x="3" y="7" width="18" height="13" rx="1" />
+      <path d="M9 7V4h6v3M3 12h18" />
+    </g>
+  ),
+  globe: (
+    <g {...line}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" />
+    </g>
+  ),
+  pen: (
+    <g {...line}>
+      <path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3" />
+    </g>
+  ),
+  swatch: (
+    <g {...line}>
+      <circle cx="8" cy="9" r="3.2" />
+      <circle cx="16" cy="9" r="3.2" />
+      <circle cx="12" cy="16" r="3.2" />
+    </g>
+  ),
 };
 
 export const Icon = ({ name, className = "h-5 w-5" }) => (

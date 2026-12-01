@@ -9,7 +9,12 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-white font-sans text-[15px] leading-relaxed text-ink antialiased;
+    @apply font-sans text-[15px] leading-relaxed text-ink antialiased;
+    /* light grey with fine diagonal lines, the pattern from my notes app
+       (github.com/poojagarva28/notes), with the lines made much fainter
+       (fill-opacity 0.12 instead of 0.4) */
+    background-color: #f5f5f5;
+    background-image: url("data:image/svg+xml,%3Csvg width='5' height='5' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%234f4f51' fill-opacity='0.12' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
   }
   ::selection {
     @apply bg-black text-white;
@@ -169,5 +174,226 @@
   }
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* ---------- Projects: folders ----------
+   White folders with a black outline; hovering or opening one turns it black
+   and fans out the screenshots peeking from the top (greyscale until hover).
+   Every size inside a folder is in cqw (% of the folder's own width), so the
+   same drawing scales from two per row on phones to the grid on laptops. */
+.folders {
+  display: grid;
+  /* phones: two folders per row, no sideways scrolling */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 18px;
+  padding-top: 12px;
+}
+/* tablets: three per row */
+@media (min-width: 640px) {
+  .folders {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px 26px;
+  }
+}
+/* laptops and up: all five in one row, each 180px wide (a little
+   narrower only where five at 180px don't fit, such as 1024px screens) */
+@media (min-width: 1024px) {
+  .folders {
+    grid-template-columns: repeat(5, minmax(0, 180px));
+    justify-content: start;
+    gap: 34px;
+  }
+}
+.folder {
+  --fill: #fff;
+  container-type: inline-size;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 20 / 21;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #000;
+  text-align: left;
+}
+.folder:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 6px;
+}
+.folder:hover,
+.folder[aria-expanded="true"] {
+  --fill: #000;
+  color: #fff;
+}
+.folder__pages {
+  position: absolute;
+  top: 3cqw;
+  left: 12%;
+  right: 6%;
+  height: 62cqw;
+}
+.folder__page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 2px solid #000;
+  border-radius: 5cqw;
+  /* the striped placeholder from the project cards */
+  background: repeating-linear-gradient(45deg, #000 0 14px, #0d0d0d 14px 28px);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.folder__page img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  filter: grayscale(1);
+  transition: filter 0.5s;
+}
+.folder:hover .folder__page img {
+  filter: none;
+}
+.folder__page--0 {
+  transform: rotate(-7deg) translate(-6cqw, 7cqw);
+}
+.folder__page--1 {
+  transform: rotate(5deg) translate(7cqw, 3cqw);
+}
+.folder__page--2 {
+  transform: translateY(10cqw);
+}
+.folder:hover .folder__page--0,
+.folder[aria-expanded="true"] .folder__page--0 {
+  transform: rotate(-11deg) translate(-12cqw, -3cqw);
+}
+.folder:hover .folder__page--1,
+.folder[aria-expanded="true"] .folder__page--1 {
+  transform: rotate(9deg) translate(12cqw, -6cqw);
+}
+.folder:hover .folder__page--2,
+.folder[aria-expanded="true"] .folder__page--2 {
+  transform: translateY(-5cqw);
+}
+/* tab + front share one fill; the stacked drop-shadows draw a 2px black
+   outline around the whole shape, including the curve where they meet */
+.folder__pocket {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  filter: drop-shadow(2px 0 0 #000) drop-shadow(-2px 0 0 #000)
+    drop-shadow(0 2px 0 #000) drop-shadow(0 -2px 0 #000);
+}
+.folder__tab {
+  position: relative;
+  display: flex;
+  gap: 4cqw;
+  width: 54%;
+  height: 30cqw;
+  padding: 5cqw 5cqw 0;
+  background: var(--fill);
+  border-radius: 8cqw 8cqw 0 0;
+}
+.folder__tab::after {
+  content: "";
+  position: absolute;
+  right: -8cqw;
+  bottom: 0;
+  width: 8cqw;
+  height: 8cqw;
+  background: radial-gradient(
+    circle at 100% 0,
+    transparent calc(8cqw - 0.5px),
+    var(--fill) 8cqw
+  );
+}
+.folder__icon {
+  display: grid;
+  place-items: center;
+  width: 19cqw;
+  height: 19cqw;
+  border: 2px solid currentColor;
+  border-radius: 5.5cqw;
+  font-size: 7.5cqw;
+  font-weight: 900;
+}
+.folder__svg {
+  width: 10cqw;
+  height: 10cqw;
+}
+.folder__front {
+  display: flex;
+  flex-direction: column;
+  height: 40cqw;
+  padding: 6cqw 8cqw 7cqw;
+  background: var(--fill);
+  border-radius: 0 8cqw 8cqw 8cqw;
+}
+.folder__title {
+  font-size: 10cqw;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.folder__count {
+  margin-top: auto;
+  font-size: max(10px, 5cqw);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ---------- Projects: popup ---------- */
+.projects-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.65);
+  animation: popup-fade 0.2s ease both;
+}
+.projects-popup__panel {
+  width: min(960px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  border: 2px solid #000;
+  animation: popup-rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.projects-popup__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  background: #000;
+  color: #fff;
+}
+@media (min-width: 768px) {
+  .projects-popup {
+    padding: 32px;
+  }
+  .projects-popup__head {
+    padding: 24px 32px;
+  }
+}
+@keyframes popup-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes popup-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
   }
 }
