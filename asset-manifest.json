@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/myportfolio/static/css/main.5c3c5ffa.css",
-    "main.js": "/myportfolio/static/js/main.14bcbe28.js",
+    "main.css": "/myportfolio/static/css/main.7048c5e6.css",
+    "main.js": "/myportfolio/static/js/main.029459cb.js",
     "static/js/787.27ca2965.chunk.js": "/myportfolio/static/js/787.27ca2965.chunk.js",
     "static/media/luxurysteeldoors.png": "/myportfolio/static/media/luxurysteeldoors.7202ce519b334bd1a2e2.png",
     "static/media/djzaame.png": "/myportfolio/static/media/djzaame.19f0772a3f59b42ff5fe.png",
@@ -14,12 +14,13 @@
     "static/media/project2.png": "/myportfolio/static/media/project2.7cac1ea534b9a98ac770.png",
     "static/media/portfolio-v2.jpg": "/myportfolio/static/media/portfolio-v2.c979c4cf6ab6d41a70be.jpg",
     "index.html": "/myportfolio/index.html",
-    "main.5c3c5ffa.css.map": "/myportfolio/static/css/main.5c3c5ffa.css.map",
-    "main.14bcbe28.js.map": "/myportfolio/static/js/main.14bcbe28.js.map",
+    "static/media/cursor.svg": "/myportfolio/static/media/cursor.34e3a6ab308eb29e50a9.svg",
+    "main.7048c5e6.css.map": "/myportfolio/static/css/main.7048c5e6.css.map",
+    "main.029459cb.js.map": "/myportfolio/static/js/main.029459cb.js.map",
     "787.27ca2965.chunk.js.map": "/myportfolio/static/js/787.27ca2965.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.5c3c5ffa.css",
-    "static/js/main.14bcbe28.js"
+    "static/css/main.7048c5e6.css",
+    "static/js/main.029459cb.js"
   ]
 }
