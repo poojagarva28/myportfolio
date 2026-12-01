@@ -1,0 +1,15 @@
+// Cloudflare Worker that serves the built portfolio (npm run build -> build/)
+// at poojagarva.dev and myportfolio.poojagarva123.workers.dev.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "myportfolio",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "build"
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": {
+    "enabled": true
+  }
+}
