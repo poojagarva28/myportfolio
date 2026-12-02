@@ -9,7 +9,7 @@ export const SECTIONS = [
   { id: "projects", label: "Projects", icon: "projects" },
   { id: "services", label: "What I do", icon: "code" },
   { id: "education", label: "Education", icon: "edu" },
-  { id: "contact", label: "Contact", icon: "mail" },
+  { id: "contact", label: "Contact", icon: "contact" },
 ];
 
 const Nav = () => {

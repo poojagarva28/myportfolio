@@ -8,6 +8,10 @@ const line = {
   strokeLinejoin: "round",
 };
 
+const Social = ({ children }) => (
+  <g transform="translate(12 12) scale(1.25) translate(-12 -12)">{children}</g>
+);
+
 const paths = {
   home: (
     <g {...line}>
@@ -51,7 +55,20 @@ const paths = {
       <path d="M3 9h18M7 13h6M7 16h10" />
     </g>
   ),
+  /* the four social icons are solid and share one height: each one is
+     drawn from y=4 to y=20, then <Social> scales it to y=2..22 so all four
+     are the same height and line up evenly in a row */
   mail: (
+    <Social>
+      <path
+        fill="currentColor"
+        d="M2.5 7a3 3 0 013-3h13a3 3 0 013 3v.3L12 13.5 2.5 7.3zM2.5 9.4l9.5 6.2 9.5-6.2V17a3 3 0 01-3 3h-13a3 3 0 01-3-3z"
+      />
+    </Social>
+  ),
+  /* outline envelope for the Contact link in the nav, to match the
+     other nav icons */
+  contact: (
     <g {...line}>
       <rect x="3" y="5" width="18" height="14" rx="1" />
       <path d="M3 7l9 6 9-6" />
@@ -68,23 +85,33 @@ const paths = {
     </g>
   ),
   linkedin: (
-    <path
-      fill="currentColor"
-      d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
-    />
+    <Social>
+      <path
+        fill="currentColor"
+        fillRule="evenodd"
+        d="M7 4h10a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3zM9.15 8a1.15 1.15 0 11-2.3 0 1.15 1.15 0 012.3 0zM7 10.5h2V17H7zM10.5 10.5h2v.9c.4-.6 1.2-1.1 2.2-1.1 1.7 0 2.8 1.1 2.8 3.1V17h-2v-3.4c0-1-.4-1.6-1.3-1.6-.9 0-1.7.6-1.7 1.8V17h-2z"
+      />
+    </Social>
   ),
   github: (
-    <path
-      fill="currentColor"
-      d="M12 .3a12 12 0 00-3.8 23.38c.6.12.83-.26.83-.57v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 016 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 011.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0012 .3"
-    />
+    <Social>
+      <path
+        fill="currentColor"
+        transform="translate(12 12) scale(0.684) translate(-12 -12)"
+        d="M12 .3a12 12 0 00-3.8 23.38c.6.12.83-.26.83-.57v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 016 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 011.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0012 .3"
+      />
+    </Social>
   ),
   instagram: (
-    <g fill="none" stroke="currentColor" strokeWidth="2">
-      <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
-      <circle cx="12" cy="12" r="4.2" />
-      <circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none" />
-    </g>
+    <Social>
+      <g fill="currentColor">
+        <path
+          fillRule="evenodd"
+          d="M8.5 4h7A4.5 4.5 0 0120 8.5v7a4.5 4.5 0 01-4.5 4.5h-7A4.5 4.5 0 014 15.5v-7A4.5 4.5 0 018.5 4zM16.2 12a4.2 4.2 0 11-8.4 0 4.2 4.2 0 018.4 0zM17.4 7.6a1 1 0 11-2 0 1 1 0 012 0z"
+        />
+        <circle cx="12" cy="12" r="2.6" />
+      </g>
+    </Social>
   ),
   /* small icons on the project folders */
   database: (
