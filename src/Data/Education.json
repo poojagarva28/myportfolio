@@ -1,14 +1,6 @@
 {
   "education": [
     {
-      "id": 1,
-      "coursename": "Graphic Design",
-      "courseyear": "2020",
-      "institute": "Kalapurnam Institute, Ahmedabad",
-      "grade": "Grade: A+",
-      "link": "https://docs.google.com/document/d/1GK_aXS9blM2PrBikoTsCWo2ExNTBmcq0BXzB_c5IYxQ/edit?usp=sharing"
-    },
-    {
       "id": 2,
       "coursename": "B.Tech in Computer Science & Engineering",
       "courseyear": "2019",
@@ -21,6 +13,16 @@
       "courseyear": "2016",
       "institute": "Tolani Foundation Gandhidham Polytechnic, Adipur",
       "grade": "CGPA: 9.05 / 10"
+    }
+  ],
+  "certifications": [
+    {
+      "id": 1,
+      "coursename": "Graphic Design",
+      "courseyear": "2020",
+      "institute": "Kalapurnam Institute, Ahmedabad",
+      "grade": "Grade: A+",
+      "link": "https://docs.google.com/document/d/1GK_aXS9blM2PrBikoTsCWo2ExNTBmcq0BXzB_c5IYxQ/edit?usp=sharing"
     }
   ],
   "internship": [

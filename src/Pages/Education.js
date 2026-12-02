@@ -3,8 +3,9 @@ import data from "../Data/Education.json";
 
 const TABS = [
   { id: "education", label: "Education" },
-  { id: "internship", label: "Internship" },
   { id: "skills", label: "Skills" },
+  { id: "certifications", label: "Certifications" },
+  { id: "internship", label: "Internship" },
   { id: "awards", label: "Awards" },
 ];
 
@@ -50,8 +51,9 @@ const Education = () => {
         </div>
 
         <div role="tabpanel" id={`p-${tab}`} aria-labelledby={`t-${tab}`} key={tab} className="animate-rise-fast">
-          {tab === "education" &&
-            data.education.map((item) => (
+          {/* degrees and courses share one layout */}
+          {(tab === "education" || tab === "certifications") &&
+            data[tab].map((item) => (
               <div key={item.id} className={row}>
                 <h5 className="text-[17px] font-medium leading-snug">
                   {item.coursename} - {item.courseyear}
