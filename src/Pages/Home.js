@@ -22,8 +22,9 @@ const SocialLinks = ({ className }) => (
 );
 
 /*
- * Phones: a centred profile. Round photo, "Hello, I'm", name, role, two
- * buttons side by side and the social icons, all centred.
+ * Phones: a centred profile. Round photo, "Hello, I'm", name, role,
+ * tagline and two buttons side by side, all centred. No social icons
+ * here on phones: they're already in the phone menu.
  * Tablets: photo on its black block stacked above the text.
  * Desktop: the two halves side by side.
  */
@@ -62,9 +63,9 @@ const Home = () => (
         <h2 className="mt-1.5 text-lg font-semibold text-muted md:text-[clamp(22px,2.4vw,30px)] md:text-ink">
           Software Engineer
         </h2>
-        <p className="mt-3 hidden max-w-[380px] text-sm text-muted md:block">
-          Clarity is my favourite feature. Users never see it, but they always
-          feel it.
+        <p className="mx-auto mt-3 max-w-[300px] text-sm text-muted md:mx-0 md:max-w-[380px]">
+          Clarity is my new favourite feature. Users never see it, but they
+          always feel it.
         </p>
         {/* skills line, hidden for now
         <p className="mt-3 text-[11px] font-semibold uppercase tracking-[1.5px] text-muted">
@@ -88,7 +89,6 @@ const Home = () => (
             Hire me
           </a>
         </div>
-        <SocialLinks className="mt-6 flex justify-center gap-[22px] md:hidden" />
       </div>
     </div>
   </section>

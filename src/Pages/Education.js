@@ -29,7 +29,7 @@ const Education = () => {
     <section id="education" className="section">
       <div className="mx-auto max-w-[1040px]">
         <h2 className="heading">Education</h2>
-        <div role="tablist" aria-label="Education and more" className="mb-[26px] flex flex-wrap gap-2.5">
+        <div role="tablist" aria-label="Education and more" className="mb-[26px] flex flex-wrap gap-2.5 max-md:justify-center">
           {TABS.map(({ id, label }, i) => (
             <button
               key={id}
