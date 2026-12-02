@@ -4,7 +4,8 @@ import Reveal from "../common/Reveal";
 
 const Work = () => (
   <section id="work" className="section">
-    <div className="mx-auto max-w-[1040px]">
+    {/* centred on phones, left-aligned from tablet up */}
+    <div className="mx-auto max-w-[1040px] max-md:text-center">
       <h2 className="heading">Work</h2>
       <Reveal>
         {work.map((item) => (

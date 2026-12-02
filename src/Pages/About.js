@@ -19,8 +19,8 @@ const label = "text-[11px] font-semibold uppercase tracking-[2px]";
 const About = () => (
   <section id="about" className="section">
     <div className="mx-auto w-full max-w-[1040px]">
-      {/* dashed frame (heading inside) with the two spinning squares from tablet up; plain on phones */}
-      <Reveal className="relative md:border-2 md:border-dashed md:border-black md:bg-white md:p-10 lg:p-14">
+      {/* dashed frame (heading inside) with the two spinning squares from tablet up; plain and centred on phones */}
+      <Reveal className="relative max-md:text-center md:border-2 md:border-dashed md:border-black md:bg-white md:p-10 lg:p-14">
         <span className="absolute -left-[25px] -top-[25px] hidden h-[50px] w-[50px] animate-wobble bg-black md:block" />
         <span className="absolute -bottom-[12.5px] -right-[12.5px] hidden h-[25px] w-[25px] animate-wobble bg-black md:block" />
 
@@ -76,7 +76,7 @@ const About = () => (
             </h3>
             <p className="mb-6 mt-2 text-sm text-white/85"></p>
 
-            <div className="grid grid-cols-[110px_1fr] items-center gap-5">
+            <div className="grid grid-cols-[110px_1fr] items-center gap-5 max-md:grid-cols-[110px_auto] max-md:justify-center">
               <figure className="group border-2 border-white">
                 <img
                   src={liftsPhoto}
@@ -109,7 +109,7 @@ const About = () => (
               href="https://www.instagram.com/glitchyouneed/"
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-flex items-center gap-1 self-start border-b border-white/50 pb-0.5 text-[13px] text-white/85 no-underline transition hover:border-white hover:text-white"
+              className="mt-6 inline-flex items-center gap-1 self-start max-md:self-center border-b border-white/50 pb-0.5 text-[13px] text-white/85 no-underline transition hover:border-white hover:text-white"
             >
               More on Instagram @glitchyouneed →
             </a>

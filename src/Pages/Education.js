@@ -27,7 +27,8 @@ const Education = () => {
 
   return (
     <section id="education" className="section">
-      <div className="mx-auto max-w-[1040px]">
+      {/* centred on phones, left-aligned from tablet up */}
+      <div className="mx-auto max-w-[1040px] max-md:text-center">
         <h2 className="heading">Education</h2>
         <div role="tablist" aria-label="Education and more" className="mb-[26px] flex flex-wrap gap-2.5 max-md:justify-center">
           {TABS.map(({ id, label }, i) => (
@@ -95,7 +96,7 @@ const Education = () => {
             data.skills.map((s) => (
               <div key={s.group} className="grid gap-1.5 border-b border-black py-3.5 first:pt-0 last:border-b-0 last:pb-0 md:grid-cols-[1fr_1.3fr] md:gap-6">
                 <h5 className="text-base font-medium">{s.group}</h5>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-1.5 max-md:justify-center">
                   {s.items.map((it) => (
                     <span key={it} className="border border-black px-2.5 py-[3px] text-[12.5px] font-medium">
                       {it}
