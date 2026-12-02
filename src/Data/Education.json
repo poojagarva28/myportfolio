@@ -47,16 +47,34 @@
   ],
   "awards": [
     {
+      "id": 7,
+      "date": "2026",
+      "title": "Powerlifting · 2nd place, SB Classic State Powerlifting Championship",
+      "desc": "255 kg total: squat 85 kg, bench 50 kg, deadlift 120 kg."
+    },
+    {
       "id": 5,
       "date": "Jul, 2025",
       "title": "Best Performer of the Quarter · AV DEVS Solutions",
       "desc": "Awarded for hard work and dedication to the team, client and company."
     },
     {
+      "id": 8,
+      "date": "2025",
+      "title": "Powerlifting · Gujarat State Powerlifting Championship",
+      "desc": "210 kg total: squat 65 kg, bench 42.5 kg, deadlift 102.5 kg."
+    },
+    {
       "id": 6,
       "date": "Nov, 2023",
       "title": "Best Performer of the Month · AV DEVS Solutions",
       "desc": "Awarded for hard work and dedication to the team, client and company."
+    },
+    {
+      "id": 3,
+      "date": "Jul, 2022",
+      "title": "Instagram · 100,000 effect impressions",
+      "desc": "Awarded for reaching 100k overall impressions on my effects."
     },
     {
       "id": 1,
@@ -69,24 +87,6 @@
       "date": "Mar, 2014",
       "title": "1st of 300 · General Knowledge Quiz, GTU Techfest",
       "desc": "Intercollege quiz by Gujarat Technological University, in a team of three."
-    },
-    {
-      "id": 7,
-      "date": "2026",
-      "title": "Powerlifting · 2nd place, SB Classic State Powerlifting Championship",
-      "desc": "60–67 kg category, 255 kg total."
-    },
-    {
-      "id": 8,
-      "date": "2025",
-      "title": "Powerlifting · Gujarat State Powerlifting Championship",
-      "desc": "53–60 kg category, 210 kg total: squat 65 kg, bench 42.5 kg, deadlift 102.5 kg."
-    },
-    {
-      "id": 3,
-      "date": "Jul, 2022",
-      "title": "Instagram · 100,000 effect impressions",
-      "desc": "Awarded for reaching 100k overall impressions on my effects."
     },
     {
       "id": 4,

@@ -1,6 +1,6 @@
 import React from "react";
 import profileimg from "../assets/img/profileimg.png";
-import Pdf from "../assets/pdf/pooja-garva.pdf";
+import Pdf from "../assets/pdf/poojagarva.pdf";
 import { Icon } from "../common/Icons";
 import socials from "../common/socials";
 
@@ -63,12 +63,22 @@ const Home = () => (
           Software Engineer
         </h2>
         <p className="mt-3 hidden max-w-[380px] text-sm text-muted md:block">
-          I build interfaces that update in real time and still feel calm to
-          use.
+          Clarity is my favourite feature. Users never see it, but they always
+          feel it.
         </p>
+        {/* skills line, hidden for now
+        <p className="mt-3 text-[11px] font-semibold uppercase tracking-[1.5px] text-muted">
+          Next.js · React.js · TypeScript · AI-assisted development
+        </p>
+        */}
         {/* phones: two buttons side by side, "Hire me" solid */}
         <div className="mt-6 flex flex-wrap justify-center gap-2.5 md:mt-[30px] md:justify-start">
-          <a className="btn px-6 md:px-7" href={Pdf} target="_blank" rel="noreferrer">
+          <a
+            className="btn px-6 md:px-7"
+            href={Pdf}
+            target="_blank"
+            rel="noreferrer"
+          >
             Resume
           </a>
           <a

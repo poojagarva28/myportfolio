@@ -17,10 +17,7 @@ const lifts = [
 const label = "text-[11px] font-semibold uppercase tracking-[2px]";
 
 const About = () => (
-  <section
-    id="about"
-    className="section"
-  >
+  <section id="about" className="section">
     <div className="mx-auto w-full max-w-[1040px]">
       {/* dashed frame (heading inside) with the two spinning squares from tablet up; plain on phones */}
       <Reveal className="relative md:border-2 md:border-dashed md:border-black md:bg-white md:p-10 lg:p-14">
@@ -34,19 +31,24 @@ const About = () => (
           <div className="flex flex-col">
             <h2 className="heading">About Me</h2>
             <p className="mb-3">
-              I'm a Software Engineer building with <strong>React</strong>,{" "}
-              <strong>Next.js</strong>, <strong>TypeScript</strong> and{" "}
-              <strong>Tailwind</strong>. My favourite work lately is with{" "}
-              <strong>PDF.js</strong>: tools that turn a static PDF into
-              something you can work with. Draw a box over any part of the page,
-              resize it, and the exact details inside, like an address or an
-              email, come out ready to use.
+              I'm a Software Engineer who turns ideas into clean, fast
+              interfaces with <strong>Next.js</strong>,{" "}
+              <strong>React.js</strong>, <strong>TypeScript</strong> and{" "}
+              <strong>Tailwind</strong>.
+            </p>
+            <p className="mb-3">
+              AI is my everyday pair programmer. I nail down the requirement
+              first, then build it with <strong>Claude</strong>,{" "}
+              <strong>Cursor</strong> and <strong>GitHub Copilot</strong>, so I
+              ship faster without cutting corners.
+            </p>
+            <p className="mb-3">
+              Trained as a graphic designer, I sweat the small stuff: the
+              spacing, the tests, the page that loads before you blink.
             </p>
             <p className="mb-6">
-              Right now I'm at AV DEVS Solutions, building a Next.js app for a
-              Swiss product. Before that I shipped 60+ responsive websites and
-              mentored 10+ interns. I also trained as a graphic designer, so I
-              care about the details: spacing, tests, pages that load fast.
+              Curious, disciplined and unafraid to fail - that's where the real
+              growth happens.
             </p>
 
             <div className=" grid grid-cols-3 border-2 border-black">

@@ -146,32 +146,9 @@ const ProjectCard = ({ project }) => (
     <div className="relative aspect-video overflow-hidden border-[3px] border-black bg-black">
       <Media project={project} />
     </div>
-    <p className="mb-3 mt-2.5 text-[13.5px] text-muted">
-      {project.desc}
-      {project.live && project.codelink && (project.youtube || project.image) && (
-        <>
-          {" "}
-          <a href={project.live} target="_blank" rel="noreferrer" className="underline">
-            Live demo
-          </a>
-        </>
-      )}
-    </p>
-    {/* private repos have no codelink, so the button opens the live app */}
-    <a
-      className="btn w-full"
-      href={project.codelink || project.live}
-      target="_blank"
-      rel="noreferrer"
-    >
-      {project.codelink ? (
-        <>
-          {project.codelabel || "GitHub code"}
-          <Icon name="github" className="h-4 w-4" />
-        </>
-      ) : (
-        project.livelabel || "Open live app →"
-      )}
+    <p className="mb-3 mt-2.5 text-[13.5px] text-muted">{project.desc}</p>
+    <a className="btn w-full" href={project.live} target="_blank" rel="noreferrer">
+      {project.livelabel || "Open live app →"}
     </a>
   </article>
 );
