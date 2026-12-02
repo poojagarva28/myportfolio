@@ -3,7 +3,7 @@
     "id": 11,
     "category": "nextjs",
     "title": "Coachly",
-    "desc": "A gym coaching app: coaches build workout plans, clients log their sets and check-ins, and the gym tracks memberships and renewals. Built with Next.js 16, React 19 and MongoDB, and installable as an app.",
+    "desc": "A gym coaching app, built with Claude: coaches build workout plans, clients log their sets and check-ins, and the gym tracks memberships and renewals. I built v1 in about a month, owning requirements, UI and API design, build and testing. Next.js 16, React 19, TypeScript, MongoDB, Tailwind CSS, shadcn/ui and Cloudflare R2, installable as a PWA.",
     "image": "coachly",
     "live": "https://coachlyforgym.vercel.app/login"
   },
@@ -13,17 +13,16 @@
     "title": "Portfolio",
     "desc": "This site: React and Tailwind CSS, with every section driven by data, rebuilt on my original black-and-white design.",
     "image": "portfolio",
-    "live": "https://poojagarva28.github.io/myportfolio/",
+    "live": "https://poojagarva.dev/",
     "codelink": "https://github.com/poojagarva28/myportfolio"
   },
   {
     "id": 1,
     "category": "react",
-    "title": "Dashboard",
-    "desc": "Local storage, Chart JS, ApexCharts, product and user management, filters and browser APIs.",
+    "title": "Inventory Management",
+    "desc": "Product and user management with filters, local storage, browser APIs, and charts built with Chart.js and ApexCharts.",
     "image": "dashboard",
-    "live": "https://poojagarva28.github.io/React-Final/",
-    "codelink": "https://github.com/poojagarva28/React-Final"
+    "live": "https://reactjs-project-by-pooja.netlify.app/"
   },
   {
     "id": 2,
@@ -37,19 +36,10 @@
   {
     "id": 3,
     "category": "react",
-    "title": "Video App",
+    "title": "YouTube Video App",
     "desc": "A video browsing app with search, playback and a familiar feed layout.",
     "live": "https://poojagarva28.github.io/youtube-app/",
-    "codelink": "https://github.com/poojagarva28",
-    "codelabel": "GitHub profile"
-  },
-  {
-    "id": 4,
-    "category": "react",
-    "title": "Black & White Portfolio",
-    "desc": "The original version of this very layout, built from scratch.",
-    "youtube": "xidxWceG-wA",
-    "codelink": "https://github.com/poojagarva28/portfolio"
+    "codelink": "https://github.com/poojagarva28/youtube-app"
   },
   {
     "id": 5,
@@ -57,7 +47,7 @@
     "title": "Todo List · DOM Manipulation",
     "desc": "A todo list in plain JavaScript, working with the DOM directly.",
     "youtube": "aWEYQRIfMJ4",
-    "codelink": "https://github.com/poojagarva28/todo-javascript"
+    "live": "https://todo-list-by-pooja.netlify.app/"
   },
   {
     "id": 6,
@@ -65,6 +55,7 @@
     "title": "Video Player",
     "desc": "A custom video player with its own controls.",
     "youtube": "Li1-9zinwEk",
+    "live": "https://js-video-player.netlify.app/",
     "codelink": "https://github.com/poojagarva28/Video-Player-JS"
   },
   {
@@ -73,26 +64,16 @@
     "title": "Sticky Notes",
     "desc": "A quick notes app for jotting things down.",
     "youtube": "shhjrGmmcLM",
-    "live": "https://notes-app-by-pooja.glitch.me",
+    "live": "https://js-notes-by-pooja.netlify.app/",
     "codelink": "https://github.com/poojagarva28/notes"
   },
   {
     "id": 8,
     "category": "javascript",
-    "title": "Shoplane · Shopping Cart",
+    "title": "ShopCart · Shopping Cart",
     "desc": "A storefront with a working cart: local storage, array methods, events and forms.",
     "image": "shoplane",
-    "live": "https://shoplane-by-pooja.glitch.me/",
-    "codelink": "https://github.com/poojagarva28/shoplane"
-  },
-  {
-    "id": 9,
-    "category": "javascript",
-    "title": "Dashboard",
-    "desc": "The dashboard idea again, without a framework.",
-    "image": "jsdashboard",
-    "live": "https://poojagarva28.github.io/project/",
-    "codelink": "https://github.com/poojagarva28/project"
+    "live": "https://shopcart-by-pooja.netlify.app/"
   },
   {
     "id": 12,
@@ -100,7 +81,7 @@
     "title": "DJ Zaame",
     "desc": "Freelance website for a DJ.",
     "image": "djzaame",
-    "live": "https://www.djzaame.com",
+    "live": "https://www.djzaame.com/",
     "livelabel": "Visit website →"
   },
   {
@@ -109,7 +90,7 @@
     "title": "Luxury Doors",
     "desc": "Freelance website for a luxury steel door company.",
     "image": "luxurysteeldoors",
-    "live": "https://luxury-doors.glitch.me/",
+    "live": "https://luxury-door.netlify.app/",
     "livelabel": "Visit website →"
   },
   {

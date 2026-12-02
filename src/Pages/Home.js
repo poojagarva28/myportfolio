@@ -1,6 +1,6 @@
 import React from "react";
 import profileimg from "../assets/img/profileimg.png";
-import Pdf from "../assets/pdf/poojagarva.pdf";
+import Pdf from "../assets/pdf/pooja-garva.pdf";
 import { Icon } from "../common/Icons";
 import socials from "../common/socials";
 

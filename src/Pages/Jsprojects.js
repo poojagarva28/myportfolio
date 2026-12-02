@@ -3,7 +3,6 @@ import { createPortal } from "react-dom";
 import ProjectData from "../Data/Jsprojects.json";
 import { Icon } from "../common/Icons";
 import shoplane from "../assets/img/project1.png";
-import jsdashboard from "../assets/img/project2.png";
 import dashboard from "../assets/img/project3.png";
 import portfolio from "../assets/img/portfolio-v2.jpg";
 
@@ -16,7 +15,6 @@ import luxurysteeldoorsPreview from "../assets/img/folders/luxurysteeldoors.jpg"
 
 const images = {
   shoplane,
-  jsdashboard,
   dashboard,
   portfolio,
   coachly,

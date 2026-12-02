@@ -5,15 +5,23 @@
     "companyname": "AV DEVS Solutions, Vadodara",
     "position": "Software Engineer | Full Time",
     "points": [
-      "Building a React.js / Next.js web app with TypeScript and Tailwind CSS for a Swiss government postal services client.",
-      "Built real-time features with WebSockets and Server-Sent Events (SSE) for live updates.",
-      "Wrote Next.js Server Functions to handle data between the UI and back-end services.",
-      "Built PDF features to drag and select addresses and email addresses within documents.",
-      "Wrote Playwright end-to-end tests for key user flows to catch regressions before release.",
-      "Review teammates' pull requests to keep code quality and best practices consistent.",
-      "Use Claude, Cursor and GitHub Copilot daily to speed up coding, refactoring and testing."
+      "Build a React.js and Next.js web app in TypeScript and Tailwind CSS for Swiss government postal services.",
+      "Use Claude, Cursor and GitHub Copilot every day to write, refactor and test code faster.",
+      "Engineered interactive PDF utilities leveraging PDF.js, enabling users to select and outline page regions to seamlessly extract data, including email addresses and location details.",
+      "Built real-time features with WebSockets and Server-Sent Events (SSE) so users see live updates without refreshing.",
+      "Wrote Next.js Server Functions that move data between the UI and back-end services.",
+      "Wrote Playwright end-to-end tests for key user flows and reviewed teammates' pull requests."
     ],
-    "stack": ["TypeScript", "Next.js", "React.js", "Tailwind CSS", "WebSockets", "Playwright"]
+    "stack": [
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "WebSockets",
+      "Server-Sent Events (SSE)",
+      "PDF-lib & PDF.js (PDF data extraction)",
+      "Playwright"
+    ]
   },
   {
     "id": 2,
@@ -21,12 +29,18 @@
     "companyname": "Webbrains Technologies, Vadodara",
     "position": "MERN Stack Developer | Full Time",
     "points": [
-      "Wrote front-end (React.js) and back-end code, integrated with 3+ frameworks and REST APIs.",
-      "Handled file uploads, the authentication process and CRUD operations.",
-      "Worked on Next.js and Tailwind CSS in an Agile team to create apps and print-friendly pages.",
+      "Developed and maintained scalable full-stack web applications using React.js, Node.js and RESTful API integrations, delivering file management, secure authentication and data management.",
+      "Built apps and print-friendly pages with Next.js and Tailwind CSS in an Agile team.",
       "Mentored 10+ interns in HTML, CSS, JavaScript and React.js."
     ],
-    "stack": ["React.js", "Next.js", "Node", "REST APIs", "Tailwind CSS"]
+    "stack": [
+      "React.js",
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "Tailwind CSS"
+    ]
   },
   {
     "id": 3,
@@ -34,10 +48,17 @@
     "companyname": "Dots & Coms, Vadodara",
     "position": "Web Developer | Full Time",
     "points": [
-      "Translated designs and wireframes into 60+ responsive, cross-browser, mobile-first websites.",
-      "Improved loading speed with meta tags, CSS sprites, WebP images and WebM videos.",
+      "Converted 60+ PSD designs and wireframes into responsive, cross-browser, mobile-first Bootstrap websites using HTML, CSS, JavaScript and jQuery.",
+      "Improved page load speed with meta tags, WebP images, WebM videos and CSS sprites.",
       "Worked with the SEO team on performance using Google PageSpeed Insights, GTmetrix and Google Analytics."
     ],
-    "stack": ["HTML", "CSS", "Bootstrap", "JavaScript", "jQuery"]
+    "stack": [
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "JavaScript",
+      "jQuery",
+      "PSD to Bootstrap"
+    ]
   }
 ]

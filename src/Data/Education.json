@@ -37,16 +37,27 @@
     }
   ],
   "skills": [
-    { "group": "Core", "items": ["React.js", "Next.js", "JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3"] },
-    { "group": "Real-time & APIs", "items": ["WebSockets", "Server-Sent Events", "Next.js Server Functions", "REST APIs"] },
-    { "group": "Styling", "items": ["Tailwind CSS", "Bootstrap", "Responsive & mobile-first"] },
-    { "group": "State & Forms", "items": ["Redux", "React Hook Form", "Formik"] },
+    { "group": "Core", "items": ["React.js", "Next.js", "JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3", "PWA"] },
+    { "group": "AI-Assisted Development", "items": ["Claude", "Cursor", "GitHub Copilot", "Full-stack apps from requirements to release"] },
+    { "group": "Real-time & APIs", "items": ["WebSockets", "Server-Sent Events", "Next.js Server Functions", "RESTful APIs"] },
+    { "group": "Back End & Data", "items": ["Node.js", "Express.js", "MongoDB", "Mongoose", "Cloudflare R2", "Multer"] },
     { "group": "Testing & Quality", "items": ["Playwright", "Pull request reviews"] },
-    { "group": "PDF Handling", "items": ["Drag & select addresses and emails"] },
-    { "group": "AI Tools", "items": ["Claude", "Cursor", "GitHub Copilot"] },
-    { "group": "Tools", "items": ["Git", "GitBucket", "Jira", "Webpack", "NPM"] }
+    { "group": "Styling & UI", "items": ["Tailwind CSS", "shadcn/ui", "Bootstrap", "Redux", "React Hook Form", "Formik"] },
+    { "group": "Tools", "items": ["Git", "Bitbucket", "Jira", "Webpack", "npm"] }
   ],
   "awards": [
+    {
+      "id": 5,
+      "date": "Jul, 2025",
+      "title": "Best Performer of the Quarter · AV DEVS Solutions",
+      "desc": "Awarded for hard work and dedication to the team, client and company."
+    },
+    {
+      "id": 6,
+      "date": "Nov, 2023",
+      "title": "Best Performer of the Month · AV DEVS Solutions",
+      "desc": "Awarded for hard work and dedication to the team, client and company."
+    },
     {
       "id": 1,
       "date": "Oct, 2017",
@@ -58,6 +69,18 @@
       "date": "Mar, 2014",
       "title": "1st of 300 · General Knowledge Quiz, GTU Techfest",
       "desc": "Intercollege quiz by Gujarat Technological University, in a team of three."
+    },
+    {
+      "id": 7,
+      "date": "2026",
+      "title": "Powerlifting · 2nd place, SB Classic State Powerlifting Championship",
+      "desc": "60–67 kg category, 255 kg total."
+    },
+    {
+      "id": 8,
+      "date": "2025",
+      "title": "Powerlifting · Gujarat State Powerlifting Championship",
+      "desc": "53–60 kg category, 210 kg total: squat 65 kg, bench 42.5 kg, deadlift 102.5 kg."
     },
     {
       "id": 3,

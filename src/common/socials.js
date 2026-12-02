@@ -1,5 +1,6 @@
 // shared by the Home section (tablet/desktop) and the phone menu
 const socials = [
+  { href: "mailto:poojagarva123@gmail.com", label: "Email", icon: "mail" },
   {
     href: "https://www.linkedin.com/in/poojagarva/",
     label: "LinkedIn",
@@ -11,7 +12,6 @@ const socials = [
     label: "Instagram",
     icon: "instagram",
   },
-  { href: "mailto:poojagarva123@gmail.com", label: "Email", icon: "mail" },
 ];
 
 export default socials;
