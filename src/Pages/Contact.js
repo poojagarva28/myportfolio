@@ -35,7 +35,7 @@ const Contact = () => {
       <div className="mx-auto w-full max-w-[1040px]">
         <h2 className="heading text-white">Contact</h2>
         <p className="mb-[30px] text-sm text-[#a9a9a9]">
-          Open to frontend and full-time roles. Send a note and I'll reply soon.
+          Send a note and I'll reply soon.
         </p>
 
         {/* field names match the existing EmailJS template */}
