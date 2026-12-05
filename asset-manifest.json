@@ -1,28 +1,27 @@
 {
   "files": {
-    "main.css": "/myportfolio/static/css/main.f89b51ac.css",
-    "main.js": "/myportfolio/static/js/main.700598c3.js",
-    "static/js/787.27ca2965.chunk.js": "/myportfolio/static/js/787.27ca2965.chunk.js",
-    "static/media/luxurysteeldoors.png": "/myportfolio/static/media/luxurysteeldoors.7202ce519b334bd1a2e2.png",
-    "static/media/djzaame.png": "/myportfolio/static/media/djzaame.19f0772a3f59b42ff5fe.png",
-    "static/media/profileimg.png": "/myportfolio/static/media/profileimg.a03b81549b52f1154811.png",
-    "static/media/luxurysteeldoors.jpg": "/myportfolio/static/media/luxurysteeldoors.5790bd01afc394a42957.jpg",
-    "static/media/djzaame.jpg": "/myportfolio/static/media/djzaame.65d15a139d6a5f8898d3.jpg",
-    "static/media/lifts.jpg": "/myportfolio/static/media/lifts.ccd2c13416ee761a40d8.jpg",
-    "static/media/project1.png": "/myportfolio/static/media/project1.c84a46c26ddc0831c611.png",
-    "static/media/project3.png": "/myportfolio/static/media/project3.2403e42c7231746c7c0e.png",
-    "static/media/poojagarva.pdf": "/myportfolio/static/media/poojagarva.7f0d99a654aaf2a8b84a.pdf",
-    "static/media/coachly.jpg": "/myportfolio/static/media/coachly.3c17e989460813dcc1d4.jpg",
-    "static/media/project2.png": "/myportfolio/static/media/project2.7cac1ea534b9a98ac770.png",
-    "static/media/portfolio-v2.jpg": "/myportfolio/static/media/portfolio-v2.c979c4cf6ab6d41a70be.jpg",
-    "index.html": "/myportfolio/index.html",
-    "static/media/cursor.svg": "/myportfolio/static/media/cursor.d40638ba222803799af9.svg",
-    "main.f89b51ac.css.map": "/myportfolio/static/css/main.f89b51ac.css.map",
-    "main.700598c3.js.map": "/myportfolio/static/js/main.700598c3.js.map",
-    "787.27ca2965.chunk.js.map": "/myportfolio/static/js/787.27ca2965.chunk.js.map"
+    "main.css": "./static/css/main.40ac789d.css",
+    "main.js": "./static/js/main.a9b7ee80.js",
+    "static/js/787.27ca2965.chunk.js": "./static/js/787.27ca2965.chunk.js",
+    "static/media/luxurysteeldoors.png": "./static/media/luxurysteeldoors.7202ce519b334bd1a2e2.png",
+    "static/media/djzaame.png": "./static/media/djzaame.19f0772a3f59b42ff5fe.png",
+    "static/media/profileimg.png": "./static/media/profileimg.a03b81549b52f1154811.png",
+    "static/media/luxurysteeldoors.jpg": "./static/media/luxurysteeldoors.5790bd01afc394a42957.jpg",
+    "static/media/djzaame.jpg": "./static/media/djzaame.65d15a139d6a5f8898d3.jpg",
+    "static/media/lifts.jpg": "./static/media/lifts.ccd2c13416ee761a40d8.jpg",
+    "static/media/project1.png": "./static/media/project1.c84a46c26ddc0831c611.png",
+    "static/media/project3.png": "./static/media/project3.2403e42c7231746c7c0e.png",
+    "static/media/poojagarva.pdf": "./static/media/poojagarva.6e369f730a247f6be896.pdf",
+    "static/media/coachly.jpg": "./static/media/coachly.3c17e989460813dcc1d4.jpg",
+    "static/media/portfolio-v2.jpg": "./static/media/portfolio-v2.c979c4cf6ab6d41a70be.jpg",
+    "index.html": "./index.html",
+    "static/media/cursor.svg": "./static/media/cursor.d40638ba222803799af9.svg",
+    "main.40ac789d.css.map": "./static/css/main.40ac789d.css.map",
+    "main.a9b7ee80.js.map": "./static/js/main.a9b7ee80.js.map",
+    "787.27ca2965.chunk.js.map": "./static/js/787.27ca2965.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.f89b51ac.css",
-    "static/js/main.700598c3.js"
+    "static/css/main.40ac789d.css",
+    "static/js/main.a9b7ee80.js"
   ]
 }
