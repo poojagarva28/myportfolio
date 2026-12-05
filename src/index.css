@@ -265,6 +265,17 @@
 .folder:hover .folder__page img {
   filter: none;
 }
+/* the Design folder's drawn pages: greyscale until hover, like screenshots */
+.folder__page svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: grayscale(1);
+  transition: filter 0.5s;
+}
+.folder:hover .folder__page svg {
+  filter: none;
+}
 .folder__page--0 {
   transform: rotate(-7deg) translate(-6cqw, 7cqw);
 }

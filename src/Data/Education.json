@@ -17,6 +17,13 @@
   ],
   "certifications": [
     {
+      "id": 2,
+      "coursename": "Namaste React Live Course",
+      "courseyear": "2023",
+      "institute": "NamasteDev.com",
+      "grade": "Dec 2022 - Feb 2023"
+    },
+    {
       "id": 1,
       "coursename": "Graphic Design",
       "courseyear": "2020",
@@ -40,11 +47,13 @@
   ],
   "skills": [
     { "group": "Core", "items": ["React.js", "Next.js", "JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3", "PWA"] },
-    { "group": "AI-Assisted Development", "items": ["Claude", "Cursor", "GitHub Copilot", "Full-stack apps from requirements to release"] },
-    { "group": "Real-time & APIs", "items": ["WebSockets", "Server-Sent Events", "Next.js Server Functions", "RESTful APIs"] },
     { "group": "Back End & Data", "items": ["Node.js", "Express.js", "MongoDB", "Mongoose", "Cloudflare R2", "Multer"] },
+    { "group": "Real-time & APIs", "items": ["WebSockets", "Server-Sent Events", "Next.js Server Functions", "RESTful APIs"] },
+    { "group": "State & Forms", "items": ["Redux", "Zustand", "React Hook Form", "Formik"] },
+    { "group": "Styling & UI", "items": ["Tailwind CSS", "shadcn/ui", "Bootstrap", "Adobe Photoshop"] },
+    { "group": "AI & Architecture", "items": ["RAG (Retrieval-Augmented Generation)", "Monorepo"] },
+    { "group": "AI-Assisted Development", "items": ["Claude", "Cursor", "GitHub Copilot", "Full-stack apps from requirements to release"] },
     { "group": "Testing & Quality", "items": ["Playwright", "Pull request reviews"] },
-    { "group": "Styling & UI", "items": ["Tailwind CSS", "shadcn/ui", "Bootstrap", "Redux", "React Hook Form", "Formik"] },
     { "group": "Tools", "items": ["Git", "Bitbucket", "Jira", "Webpack", "npm"] }
   ],
   "awards": [

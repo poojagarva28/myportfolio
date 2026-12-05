@@ -153,14 +153,79 @@ const ProjectCard = ({ project }) => (
   </article>
 );
 
+/* Pages for the Design folder, which has no screenshots: small drawings of
+   design work instead of the striped placeholder. Greyscale like the other
+   folders' screenshots, in colour on hover. */
+const DESIGN_PAGES = [
+  // back: pen tool drawing a curve
+  <svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" key="pen">
+    <rect width="160" height="120" fill="#fafafa" />
+    <path d="M0 30h160M0 60h160M0 90h160M40 0v120M80 0v120M120 0v120" stroke="#ececec" />
+    <path d="M24 92 C 50 20, 90 20, 112 62 S 140 100, 148 40" fill="none" stroke="#222" strokeWidth="2.5" />
+    <path d="M24 92 L 44 46 M112 62 L 96 36 M112 62 L 128 88" stroke="#2F80ED" strokeWidth="1.2" />
+    <circle cx="44" cy="46" r="2.5" fill="#2F80ED" />
+    <circle cx="96" cy="36" r="2.5" fill="#2F80ED" />
+    <circle cx="128" cy="88" r="2.5" fill="#2F80ED" />
+    <rect x="20" y="88" width="8" height="8" fill="#fff" stroke="#222" strokeWidth="1.5" />
+    <rect x="108" y="58" width="8" height="8" fill="#2F80ED" stroke="#222" strokeWidth="1.5" />
+    <rect x="144" y="36" width="8" height="8" fill="#fff" stroke="#222" strokeWidth="1.5" />
+  </svg>,
+  // middle: type specimen and colour swatches
+  <svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" key="type">
+    <rect width="160" height="120" fill="#fff" />
+    <text x="14" y="62" fontFamily="Georgia, serif" fontSize="46" fill="#111">Aa</text>
+    <rect x="16" y="76" width="54" height="4" fill="#222" />
+    <rect x="16" y="85" width="40" height="3" fill="#aaa" />
+    <rect x="16" y="92" width="46" height="3" fill="#aaa" />
+    <rect x="88" y="22" width="26" height="26" rx="3" fill="#F1642E" />
+    <rect x="120" y="22" width="26" height="26" rx="3" fill="#F6C945" />
+    <rect x="88" y="54" width="26" height="26" rx="3" fill="#2F80ED" />
+    <rect x="120" y="54" width="26" height="26" rx="3" fill="#27AE60" />
+    <rect x="88" y="86" width="26" height="26" rx="3" fill="#9B51E0" />
+    <rect x="120" y="86" width="26" height="26" rx="3" fill="#222" />
+  </svg>,
+  // front: a Photoshop-style editor with a poster on the canvas
+  <svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" key="editor">
+    <rect width="160" height="120" fill="#f2f2f2" />
+    <rect width="160" height="10" fill="#e1e1e1" />
+    <circle cx="6" cy="5" r="2" fill="#c2c2c2" />
+    <circle cx="12" cy="5" r="2" fill="#c2c2c2" />
+    <circle cx="18" cy="5" r="2" fill="#c2c2c2" />
+    <rect y="10" width="14" height="110" fill="#e8e8e8" />
+    {[16, 28, 40, 52, 64, 76].map((y) => (
+      <rect key={y} x="4" y={y} width="6" height="6" rx="1" fill="#9a9a9a" />
+    ))}
+    <rect x="128" y="10" width="32" height="110" fill="#eaeaea" />
+    {[18, 30, 42, 54].map((y, i) => (
+      <g key={y}>
+        <rect x="131" y={y} width="26" height="9" fill={i === 0 ? "#d6e4ff" : "#fff"} stroke="#d2d2d2" />
+        <rect x="133" y={y + 2} width="5" height="5" fill={["#F1642E", "#2F80ED", "#F6C945", "#222"][i]} />
+        <rect x="140" y={y + 3.5} width="14" height="2" fill="#bbb" />
+      </g>
+    ))}
+    <rect x="22" y="16" width="98" height="98" fill="#fff" stroke="#dcdcdc" />
+    <rect x="70" y="30" width="40" height="34" fill="#2F80ED" />
+    <path d="M30 78 L52 40 L74 78 Z" fill="#F6C945" />
+    <circle cx="56" cy="52" r="17" fill="#F1642E" />
+    <rect x="38" y="34" width="36" height="36" fill="none" stroke="#2F80ED" strokeWidth="1" strokeDasharray="2 2" />
+    {[[38, 34], [74, 34], [38, 70], [74, 70]].map(([x, y]) => (
+      <rect key={`${x}-${y}`} x={x - 2} y={y - 2} width="4" height="4" fill="#fff" stroke="#2F80ED" />
+    ))}
+    <rect x="30" y="88" width="54" height="5" fill="#222" />
+    <rect x="30" y="97" width="36" height="3" fill="#999" />
+  </svg>,
+];
+
 /* A folder with the category's screenshots peeking out the top.
    The front page shows the first screenshot, the middle one the second;
-   the back page (and any missing screenshot) is the striped placeholder. */
+   the back page (and any missing screenshot) is the striped placeholder.
+   The Design folder shows design drawings instead. */
 const Folder = ({ category, count, open, onOpen }) => {
   const shots = ProjectData.filter(
     (p) => p.category === category.id && p.image
   ).map((p) => previews[p.image]);
   const pages = [null, shots[1], shots[0]];
+  const isDesign = category.id === "design";
 
   return (
     <button
@@ -173,7 +238,9 @@ const Folder = ({ category, count, open, onOpen }) => {
       <span className="folder__pages" aria-hidden="true">
         {pages.map((src, i) => (
           <span key={i} className={`folder__page folder__page--${i}`}>
-            {src && <img src={src} alt="" loading="lazy" />}
+            {isDesign
+              ? DESIGN_PAGES[i]
+              : src && <img src={src} alt="" loading="lazy" />}
           </span>
         ))}
       </span>

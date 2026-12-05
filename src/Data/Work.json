@@ -20,7 +20,11 @@
       "WebSockets",
       "Server-Sent Events (SSE)",
       "PDF-lib & PDF.js (PDF data extraction)",
-      "Playwright"
+      "Jest and Playwright (Testing)",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose"
     ]
   },
   {
@@ -38,6 +42,9 @@
       "Next.js",
       "Node.js",
       "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "Multer",
       "REST APIs",
       "Tailwind CSS"
     ]
