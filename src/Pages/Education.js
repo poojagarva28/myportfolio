@@ -28,7 +28,7 @@ const Education = () => {
   return (
     <section id="education" className="section">
       {/* centred on phones, left-aligned from tablet up */}
-      <div className="mx-auto max-w-[1040px] max-md:text-center">
+      <div className="mx-auto w-full max-w-[1040px] max-md:text-center">
         <h2 className="heading">Education</h2>
         <div role="tablist" aria-label="Education and more" className="mb-[26px] flex flex-wrap gap-2.5 max-md:justify-center">
           {TABS.map(({ id, label }, i) => (
