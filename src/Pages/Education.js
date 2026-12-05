@@ -1,5 +1,90 @@
 import React, { useRef, useState } from "react";
+import {
+  siBitbucket,
+  siBootstrap,
+  siClaude,
+  siCloudflare,
+  siCss,
+  siCursor,
+  siExpress,
+  siFormik,
+  siGit,
+  siGithubcopilot,
+  siHtml5,
+  siJavascript,
+  siJira,
+  siMongodb,
+  siMongoose,
+  siNextdotjs,
+  siNodedotjs,
+  siNpm,
+  siPwa,
+  siReact,
+  siReacthookform,
+  siRedux,
+  siShadcnui,
+  siTailwindcss,
+  siTypescript,
+  siWebpack,
+} from "simple-icons";
 import data from "../Data/Education.json";
+
+/* brand logos for the Skills chips, keyed by the item text in Education.json.
+   Skills with no logo in simple-icons get a letter box instead (see LETTERS). */
+const LOGOS = {
+  "React.js": siReact,
+  "Next.js": siNextdotjs,
+  "JavaScript (ES6+)": siJavascript,
+  TypeScript: siTypescript,
+  HTML5: siHtml5,
+  CSS3: siCss,
+  PWA: siPwa,
+  "Node.js": siNodedotjs,
+  "Express.js": siExpress,
+  MongoDB: siMongodb,
+  Mongoose: siMongoose,
+  "Cloudflare R2": siCloudflare,
+  "Next.js Server Functions": siNextdotjs,
+  Redux: siRedux,
+  "React Hook Form": siReacthookform,
+  Formik: siFormik,
+  "Tailwind CSS": siTailwindcss,
+  "shadcn/ui": siShadcnui,
+  Bootstrap: siBootstrap,
+  Claude: siClaude,
+  Cursor: siCursor,
+  "GitHub Copilot": siGithubcopilot,
+  Git: siGit,
+  Bitbucket: siBitbucket,
+  Jira: siJira,
+  Webpack: siWebpack,
+  npm: siNpm,
+};
+
+// letter box text for skills without a logo (default: first letter)
+const LETTERS = { "Adobe Photoshop": "Ps" };
+
+/* one skill: logo (or letter box) + name; inverts to black on hover */
+const SkillChip = ({ name }) => {
+  const logo = LOGOS[name];
+  return (
+    <span className="inline-flex items-center gap-2 border border-black bg-white px-2.5 py-[5px] text-[12.5px] font-medium text-black transition-colors duration-200 hover:bg-black hover:text-white">
+      {logo ? (
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-current" aria-hidden="true">
+          <path d={logo.path} />
+        </svg>
+      ) : (
+        <span
+          aria-hidden="true"
+          className="grid h-4 min-w-4 shrink-0 place-items-center border-[1.5px] border-current px-[2px] text-[8.5px] font-bold leading-none"
+        >
+          {LETTERS[name] || name[0]}
+        </span>
+      )}
+      {name}
+    </span>
+  );
+};
 
 const TABS = [
   { id: "education", label: "Education" },
@@ -98,9 +183,7 @@ const Education = () => {
                 <h5 className="text-base font-medium">{s.group}</h5>
                 <div className="flex flex-wrap gap-1.5 max-md:justify-center">
                   {s.items.map((it) => (
-                    <span key={it} className="border border-black px-2.5 py-[3px] text-[12.5px] font-medium">
-                      {it}
-                    </span>
+                    <SkillChip key={it} name={it} />
                   ))}
                 </div>
               </div>
