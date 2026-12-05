@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "./static/css/main.40ac789d.css",
-    "main.js": "./static/js/main.a9b7ee80.js",
+    "main.css": "./static/css/main.ee95f81d.css",
+    "main.js": "./static/js/main.de5431ef.js",
     "static/js/787.27ca2965.chunk.js": "./static/js/787.27ca2965.chunk.js",
     "static/media/luxurysteeldoors.png": "./static/media/luxurysteeldoors.7202ce519b334bd1a2e2.png",
     "static/media/djzaame.png": "./static/media/djzaame.19f0772a3f59b42ff5fe.png",
@@ -11,17 +11,17 @@
     "static/media/lifts.jpg": "./static/media/lifts.ccd2c13416ee761a40d8.jpg",
     "static/media/project1.png": "./static/media/project1.c84a46c26ddc0831c611.png",
     "static/media/project3.png": "./static/media/project3.2403e42c7231746c7c0e.png",
-    "static/media/poojagarva.pdf": "./static/media/poojagarva.6e369f730a247f6be896.pdf",
+    "static/media/poojagarva.pdf": "./static/media/poojagarva.82fdb12e1ff3ecde93c9.pdf",
     "static/media/coachly.jpg": "./static/media/coachly.3c17e989460813dcc1d4.jpg",
     "static/media/portfolio-v2.jpg": "./static/media/portfolio-v2.c979c4cf6ab6d41a70be.jpg",
     "index.html": "./index.html",
     "static/media/cursor.svg": "./static/media/cursor.d40638ba222803799af9.svg",
-    "main.40ac789d.css.map": "./static/css/main.40ac789d.css.map",
-    "main.a9b7ee80.js.map": "./static/js/main.a9b7ee80.js.map",
+    "main.ee95f81d.css.map": "./static/css/main.ee95f81d.css.map",
+    "main.de5431ef.js.map": "./static/js/main.de5431ef.js.map",
     "787.27ca2965.chunk.js.map": "./static/js/787.27ca2965.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.40ac789d.css",
-    "static/js/main.a9b7ee80.js"
+    "static/css/main.ee95f81d.css",
+    "static/js/main.de5431ef.js"
   ]
 }
