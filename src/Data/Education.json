@@ -50,10 +50,10 @@
     { "group": "Back End & Data", "items": ["Node.js", "Express.js", "MongoDB", "Mongoose", "Cloudflare R2", "Multer"] },
     { "group": "Real-time & APIs", "items": ["WebSockets", "Server-Sent Events", "Next.js Server Functions", "RESTful APIs"] },
     { "group": "State & Forms", "items": ["Redux", "Zustand", "React Hook Form", "Formik"] },
-    { "group": "Styling & UI", "items": ["Tailwind CSS", "shadcn/ui", "Bootstrap", "Adobe Photoshop"] },
+    { "group": "Styling & UI", "items": ["Tailwind CSS", "shadcn/ui", "Bootstrap", "Flexbox", "CSS Grid", "Adobe Photoshop"] },
     { "group": "AI & Architecture", "items": ["RAG (Retrieval-Augmented Generation)", "Monorepo"] },
     { "group": "AI-Assisted Development", "items": ["Claude", "Cursor", "GitHub Copilot", "Full-stack apps from requirements to release"] },
-    { "group": "Testing & Quality", "items": ["Playwright", "Pull request reviews"] },
+    { "group": "Testing & Quality", "items": ["Playwright", "Pull request reviews", "Web Accessibility (WCAG)"] },
     { "group": "Tools", "items": ["Git", "Bitbucket", "Jira", "Webpack", "npm"] }
   ],
   "awards": [
